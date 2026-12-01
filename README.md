@@ -2,6 +2,20 @@
 
 Design ideas for Phlex, which is intended to satisfy DUNE's data-processing framework requirements.
 
+## Architectural decision records
+
+Phlex architectural decision records (ADRs) are stored in [adr/](adr/).
+For new records, follow the storage and numbering rules in
+[AGENTS.md](AGENTS.md#read-by-task).
+
+- [ADR 0001: Naming and Product Specification Invariants](adr/0001-naming-and-product-specification-invariants.md)
+- [ADR 0002: Concept Conversion Registration and Product Identity](adr/0002-concept-conversion-registration-and-identity.md)
+  (Proposed)
+- [ADR 0003: Borrowed Conversion Lifetimes](adr/0003-borrowed-conversion-lifetimes.md)
+  (Proposed)
+- [ADR 0004: Creator Matching and Independent Product Resolution](adr/0004-creator-matching-and-independent-product-resolution.md)
+  (Proposed)
+
 ## Building the design document
 
 The design document is assembled using [Sphinx](https://www.sphinx-doc.org/en/master/index.html).
