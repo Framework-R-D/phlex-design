@@ -50,4 +50,5 @@ To illustrate the how a provider function is registered with Phlex, we use the f
    }
 
 This registers a provider that creates a :product:`SimDepos` data product associated with each data cell in the *Spill* data layer.
-Its advertised product has a required creator and an explicitly empty suffix. These describe the output, not criteria for selecting an input.
+Here the provider creates the product, so its algorithm name is the :term:`product creator`. The output has an explicitly empty suffix.
+A provider that only retrieves an existing product instead preserves the creator recorded on that product.

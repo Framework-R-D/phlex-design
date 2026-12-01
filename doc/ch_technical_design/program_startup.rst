@@ -42,6 +42,14 @@ Graph assembly and startup-time matching
 2. The framework must be able to detect cycles among computational nodes.
 3. User-friendly error messages must be provided for misconfigurations.
 
+Independent input resolution
+----------------------------
+
+Under proposed ADR 0004, each node's :term:`input resolution` would depend on the available products and the applicable lookup rules, not on the results of resolving other nodes' inputs.
+For example, if two products compete to satisfy an input, it remains ambiguous even if another node has already selected one of them.
+An implicit provider may be shared once multiple inputs independently resolve to the same product; its prior creation must not influence lookup.
+This is a proposed requirement, not a guarantee of the current implicit-provider implementation. It does not change lookup precedence or settle cross-layer ambiguity.
+
 .. rubric:: Footnotes
 
 .. [#incomplete-config-list] This list does not describe all the configuration options.

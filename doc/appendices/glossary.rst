@@ -70,6 +70,13 @@ Glossary
         The complete identifying description of a created data product, including a present, non-empty data-layer name.
         Its identifying metadata may be distributed across the product label and its data-cell context; a partial label alone is not the complete specification.
 
+    Product creator
+        The :term:`algorithm name` of the node that created the data product.
+        A node that only retrieves an existing product is not its creator.
+
+    Input resolution
+        Determining which available products satisfy a node's input :term:`product selector` and whether they can be used without ambiguity.
+
     Data cell
         A grouping of data products that is identifiable by the framework [#data-set]_.
 
@@ -92,7 +99,7 @@ Glossary
 
     Plugin label
         The optional first component of an :term:`algorithm name`.
-        For an algorithm registered by a configured component, it is the label the configuration gives that component under ``modules`` or ``sources``; in a declared product creator it is any :term:`identifier` the author chooses.
+        For an algorithm registered by a configured component, it is the label the configuration gives that component under ``modules`` or ``sources``.
 
     Index set
         A mathematical set that provides the indexes of an indexed family.

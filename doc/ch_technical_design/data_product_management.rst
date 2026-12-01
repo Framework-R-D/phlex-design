@@ -53,7 +53,20 @@ The textual form is ``creator/suffix``, including the slash in ``creator/`` for 
 
 A :cpp:`product_selector` is a set of matching criteria, not an exact product key.
 An omitted suffix criterion accepts any suffix, :cpp:`.suffix = ""` matches only an empty suffix, and a named suffix matches only the same name.
-An omitted creator criterion accepts any creator. In the current implementation, a supplied creator criterion can match either the plugin label or the algorithm component; the long-term rule is open in `Phlex #1094 <https://github.com/Framework-R-D/phlex/issues/1094>`_.
+
+.. _selector-creator-matching:
+
+Creator matching
+^^^^^^^^^^^^^^^^
+
+Proposed ADR 0004 for `Phlex #1094 <https://github.com/Framework-R-D/phlex/issues/1094>`_ would match a supplied creator criterion against the whole name of the :term:`product creator` recorded in the product specification, not the name of a node that only retrieves the product.
+For example, ``reco:find_hits`` identifies a qualified creator; ``find_hits`` identifies only the unqualified creator of that name.
+Omitting the creator criterion imposes no creator filter, but omitting a plugin label within a supplied name does not act as a wildcard.
+Explicit wildcard matching is deferred.
+The current implementation still matches either name component; the proposal would replace that behavior without a fallback.
+
+Layer and ambiguity
+^^^^^^^^^^^^^^^^^^^
 
 An omitted layer criterion imposes no layer filter where omission is supported. That does not guarantee that a provider with an unresolved input layer will receive indices from all layers: the current unresolved route receives no concrete indices. See `Phlex #1082 <https://github.com/Framework-R-D/phlex/issues/1082>`_.
 

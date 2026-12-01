@@ -16,7 +16,7 @@ The registered name of an algorithm: either an Identifier, or a Plugin label and
 _Avoid_: node name, creator name
 
 **Plugin label**:
-The optional first component of an Algorithm name. For an algorithm registered by a configured component, it is the label the configuration gives that component under `modules` or `sources`; in a declared product creator it is any Identifier the author chooses.
+The optional first component of an Algorithm name. For an algorithm registered by a configured component, it is the label the configuration gives that component under `modules` or `sources`.
 _Avoid_: module label, plugin name, plugin qualifier
 
 ### Execution
@@ -62,8 +62,16 @@ An anode plane assembly, a physical far-detector unit consisting of thousands of
 The complete identifying description of a created data product, including a present, non-empty data-layer name.
 Its identifying metadata may be distributed across the product label and its data-cell context; a partial label alone is not the complete specification.
 
+**Product creator**:
+The Algorithm name of the node that created the data product. A node that only
+retrieves an existing product is not its creator.
+
 **Product selector**:
 A value carrying criteria for matching product specifications. An omitted layer criterion matches any layer; a supplied layer name must be non-empty.
+
+**Input resolution**:
+Determining which available products satisfy a node's input selector and
+whether they can be used without ambiguity.
 
 **Physical data product**:
 A real-world entity, such as detector readout or a derived physics quantity, that may have multiple concrete representations.

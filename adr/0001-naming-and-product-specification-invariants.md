@@ -139,8 +139,9 @@ The accepted target contract is:
   multiple colons are invalid. Formatting emits the same grammar.
 - The plugin label is not necessarily the label of a loaded module. For an
   algorithm registered by a configured component it is the label that the
-  configuration gives that component under `modules` or `sources`; in a declared
-  product creator it is any identifier the author chooses.
+  configuration gives that component under `modules` or `sources`. A declared
+  product creator's plugin label is validated as an identifier; this validation
+  alone does not establish that the name is the product's actual creator.
 - Existing implicit text conversions remain. `match()` remains exact equality
   of the whole name; a bare algorithm does not match every plugin-qualified name.
 
@@ -356,11 +357,12 @@ provide supporting evidence, not prerequisites to understand this decision.
   migration, production callers already did, and tests were updated. A fabricated
   universal creator is not implied by this ADR; each caller must preserve its
   actual identity semantics.
-- A provider's registration name and its advertised product creator are not
-  automatically identical. Explicit registration already accepts them separately;
-  implicit provider construction derives its node name from the creator. The
-  mandatory-creator invariant does not collapse these roles or resolve graph-name
-  collisions.
+- Current explicit-provider registration accepts the provider's name and the
+  product's creator separately; implicit provider construction derives its node
+  name from the creator. These are implementation facts, not permission to
+  relabel a product for lookup. [ADR 0004](0004-creator-matching-and-independent-product-resolution.md)
+  distinguishes creating a product from retrieving one. The mandatory-creator
+  invariant does not resolve graph-name collisions.
 - Implicit provider construction must read or copy the creator before moving its
   specification. Removing optionality does not make access to a moved-from
   creator safe; the current brace-initialized delegation preserves that ordering.
@@ -407,10 +409,11 @@ This ADR does not decide the full uniqueness scope of registered names, exact
 versus structural type matching policy for every consumer, persistent-label
 encoding, or aggregate exception-safety improvements. [Proposed ADR 0002](0002-concept-conversion-registration-and-identity.md)
 addresses translator placement and provenance without relaxing the required
-creator invariant. The present creator-matching behavior and unresolved provider
-layer routing have separate follow-ups, [Phlex #1094](https://github.com/Framework-R-D/phlex/issues/1094)
-and [#1082](https://github.com/Framework-R-D/phlex/issues/1082); neither is decided
-by this ADR.
+creator invariant. [Proposed ADR 0004](0004-creator-matching-and-independent-product-resolution.md)
+describes creator matching and input resolution for
+[Phlex #1094](https://github.com/Framework-R-D/phlex/issues/1094). Unresolved provider
+layer routing remains a separate follow-up in
+[#1082](https://github.com/Framework-R-D/phlex/issues/1082).
 
 The verification summarized under Implementation Status and Evidence is the
 only build and test evidence this ADR asserts. Future changes must continue to

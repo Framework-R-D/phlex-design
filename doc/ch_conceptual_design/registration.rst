@@ -62,9 +62,11 @@ Specifically, in the registration statement above, we have the following:
         We propose to get rid of :need:`DUNE 152`.
 
    :cpp:`input_family(...)`
-     5. The specification of the input family :math:`\ifamily{a}{\text{input}}` requires (a) the specification of the creator of each data product that serve as input family elements :need:`DUNE 65`, and (b) the label of the data layer in which each input data product is found.
+     5. The specification of the input family :math:`\ifamily{a}{\text{input}}` can identify the creator of each data product :need:`DUNE 65` and the label of its data layer.
+
         In the registration code above, this is achieved by the construction of a :cpp:`product_selector` with the appropriate arguments.
         The example selects products from "calibrate_wires" in the "spill" layer whose suffix is explicitly empty.
+        In the proposed design, a supplied creator matches the whole name of the :term:`product creator` (for example, ``reco:calibrate_wires`` for a qualified name). See :ref:`selector-creator-matching` for the distinction from current behavior.
         Omitting :cpp:`.suffix` instead accepts any suffix. A named criterion such as :cpp:`.suffix = "GoodHits"` matches only that name.
 
    :cpp:`output_product_suffixes(...)`
