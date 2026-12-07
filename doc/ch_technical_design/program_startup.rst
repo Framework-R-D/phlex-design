@@ -47,8 +47,11 @@ Independent input resolution
 
 Under proposed ADR 0004, each node's :term:`input resolution` would depend on the available products and the applicable lookup rules, not on the results of resolving other nodes' inputs.
 For example, if two products compete to satisfy an input, it remains ambiguous even if another node has already selected one of them.
-An implicit provider may be shared once multiple inputs independently resolve to the same product; its prior creation must not influence lookup.
-This is a proposed requirement, not a guarantee of the current implicit-provider implementation. It does not change lookup precedence or settle cross-layer ambiguity.
+When an input reaches implicit-provider lookup, every configured source would be queried for that input, even if another input has already caused a provider to be created.
+After independent resolution, inputs may share a provider for the same source, product metadata, and exact concrete type; products from different sources must not be conflated merely because their advertised metadata agree.
+Repeated source queries must be safe and stable, and the source is responsible for equivalent callable behavior and consistent concurrency for the same product.
+This is a proposed requirement, not a guarantee of the current implicit-provider implementation.
+Layer and index-routing behavior, multi-path provider workflows, and lookup precedence between tiers remain unchanged; layer/path ambiguity is a separate open design question.
 
 .. rubric:: Footnotes
 

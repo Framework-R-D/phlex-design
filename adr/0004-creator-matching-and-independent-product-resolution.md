@@ -13,6 +13,13 @@ and unqualified `reco`. A separate problem arises when an implicit provider that
 was created for one input is used to satisfy another input without resolving
 that request independently.
 
+The [Phlex #391 agreement][issue-391] treats multiple resolved products as a
+graph-initialization error, whereas the [#506 meeting notes][discussion-506]
+say that any products matching a selector with no layer criterion are presented
+to the node, explicitly contrasting this with multiple matches being ambiguous.
+The implications for layer and path ambiguity remain open, not a decision of
+this proposal.
+
 ## Proposed Decision
 
 - In C++, `product_selector::creator` is to be an
@@ -30,11 +37,21 @@ that request independently.
   `reco:find_hits` must now name it explicitly. If it meant any creator under
   `reco`, there is no equivalent creator criterion in this decision. Report whole
   candidate creator names in lookup diagnostics where available.
-- Resolve every input independently. Given the same available products and lookup
-  rules, resolving another input first must not change a match, a no-match result,
-  or an ambiguity result. Once inputs independently resolve to the same product,
-  they may share an implicit provider. A previously selected provider or the
-  selector that first caused it to be created is not a reason to choose it.
+- Resolve every input independently. Given the same available products and
+  applicable lookup and ambiguity rules, resolving another input first must not
+  change the result. When an input reaches implicit-provider lookup, query every
+  configured source independently for that input; do not substitute a previous
+  provider or the selector that first caused its creation for source lookup.
+- After independent resolution, inputs may share an implicit provider only when
+  they resolve to the same source and the same product metadata (creator, suffix,
+  layer, and stage) and exact concrete type. Equal advertised metadata from
+  different sources does not establish common provenance or justify sharing.
+  Preserve the existing layer and index-routing behavior and multi-path provider
+  workflows; sharing must not discard routes required by an input.
+- Repeated source queries must be safe and stable for the same input and
+  available source state. For the same source and product, the source is
+  responsible for returning equivalent provider callable behavior and consistent
+  concurrency limits across queries, even if the callable objects differ.
 
 For example, if one observer requests `reco:find_hits` and another omits its
 creator criterion, the second observer must still report ambiguity if both
@@ -47,15 +64,47 @@ admits, but not the reverse; two supplied criteria admit the same creators only
 if equal. That comparison must not stand in for resolving an input against
 the product's recorded metadata.
 
+### Scope and current limitations
+
+This proposal changes neither layer/path ambiguity policy nor lookup precedence
+between computational and provider products. It does not prescribe rejecting
+multiple paths, filtering layers earlier in lookup, or restricting a provider to
+one path. The [Phlex #398 agreement][issue-398] associates a transform result
+with every unrelated input layer; this proposal does not reinterpret that
+agreement or decide whether those associations are separate lookup candidates.
+
+The merged baseline at Phlex `a3ea361c` matches either creator component
+(`phlex/core/product_selector.cpp`); uncommitted work in the inspected checkout
+already changes that behavior. Neither the worktree nor this ADR establishes a
+merged implementation of the proposal. The baseline's implicit-provider reuse
+can bypass source lookup for later inputs (`phlex/core/make_computational_edges.cpp`).
+
 ## Deferred Questions
 
 Explicit wildcard matching may be added later. It must distinguish a creator with
 **no plugin label** from a selector that accepts **any plugin label**. This ADR
-does not choose wildcard syntax or scope. It also does not settle cross-layer
-ambiguity, lookup precedence between computational and provider products, or
-whether to rename or split `algorithm_name`. The current FORM source can use
-different names to read a stored product and to label it in the graph. That is
-current implementation behavior, not a separate creator in this design. This
-ADR does not prescribe a migration for such configurations.
+does not choose wildcard syntax or scope or whether to rename or split
+`algorithm_name`. Layer/path ambiguity, including how #391 and #506 fit together,
+and unresolved provider index routing ([#1082][issue-1082]) require separate
+design. FORM product-layer discovery is also deferred.
+
+The current FORM source can use different names to read a stored product and to
+advertise it in the graph (`form/form_source.cpp`): this alias is an existing
+limitation, not evidence that the stored creator is preserved. This ADR does not
+assume it has been fixed or prescribe a migration for such configurations.
+Ultimately the writer should preserve each product's creator and stage; that
+work is deferred because the present writer batches a store's products under
+one store source and stage (`form/form_module.cpp`). Neither this goal nor the
+source alias limitation changes the distinction between a product's creator and
+the provider that retrieves it.
+
+Exact concrete-type matching and immutable complete specifications are separate
+future goals in [proposed ADR 0005][adr-0005], not changes to the accepted
+type rules of ADR 0001 in this issue's scope.
 
 [adr-0001]: 0001-naming-and-product-specification-invariants.md
+[adr-0005]: 0005-exact-concrete-product-type-identity.md
+[issue-391]: https://github.com/Framework-R-D/phlex/issues/391#issuecomment-4034321916
+[issue-398]: https://github.com/Framework-R-D/phlex/issues/398#issuecomment-4048454395
+[issue-1082]: https://github.com/Framework-R-D/phlex/issues/1082
+[discussion-506]: https://github.com/orgs/Framework-R-D/discussions/506#discussioncomment-16522667

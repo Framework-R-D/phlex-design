@@ -63,16 +63,22 @@ Proposed ADR 0004 for `Phlex #1094 <https://github.com/Framework-R-D/phlex/issue
 For example, ``reco:find_hits`` identifies a qualified creator; ``find_hits`` identifies only the unqualified creator of that name.
 Omitting the creator criterion imposes no creator filter, but omitting a plugin label within a supplied name does not act as a wildcard.
 Explicit wildcard matching is deferred.
-The current implementation still matches either name component; the proposal would replace that behavior without a fallback.
+The merged baseline described by the issue matches either name component; the proposal would replace that behavior without a fallback.
+An inspected framework checkout contains uncommitted work toward exact matching; this is not evidence that the proposal has been merged.
 
 Layer and ambiguity
 ^^^^^^^^^^^^^^^^^^^
 
 An omitted layer criterion imposes no layer filter where omission is supported. That does not guarantee that a provider with an unresolved input layer will receive indices from all layers: the current unresolved route receives no concrete indices. See `Phlex #1082 <https://github.com/Framework-R-D/phlex/issues/1082>`_.
 
-The current producer catalog rejects competing matches that differ in creator, suffix, or type. It can accept several candidates with the same creator, suffix, and type, whose layers may differ.
-Adding a criterion can resolve ambiguity. The broader concept-aware policy in the `Phlex #391 agreement <https://github.com/Framework-R-D/phlex/issues/391#issuecomment-4034321916>`_ is a design target, not a claim about the current catalog.
+The current producer catalog rejects competing matches that differ in producer node name, suffix, or structurally compared type. It can accept several candidates with the same node name, suffix, and type, whose layers may differ.
+Adding a criterion can resolve some ambiguities, but ADR 0004 does not change layer filtering, routing, or lookup precedence.
+The broader concept-aware policy in the `Phlex #391 agreement <https://github.com/Framework-R-D/phlex/issues/391#issuecomment-4034321916>`_ is a design target, not a claim about the current catalog; the `#506 meeting notes <https://github.com/orgs/Framework-R-D/discussions/506#discussioncomment-16522667>`_ contrast an absent-layer query presenting any matching products with treating multiple matches as ambiguous.
+How these sources apply to layer and path ambiguity remains open, including how to distinguish product matches from routes and cell associations.
+The `Phlex #398 agreement <https://github.com/Framework-R-D/phlex/issues/398#issuecomment-4048454395>`_ on a transform result associated with every unrelated input layer is unchanged.
 Separate inputs may intentionally select the same product; this does not mean one input can silently choose among ambiguous matches.
+
+Proposed ADR 0005 separately describes a future exact concrete-type identity and matching contract; it is not the accepted structural :cpp:`type_id` equality of ADR 0001 or an implemented change.
 
 Data-layer semantics for transforms
 -----------------------------------

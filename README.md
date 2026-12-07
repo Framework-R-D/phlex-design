@@ -15,6 +15,8 @@ For new records, follow the storage and numbering rules in
   (Proposed)
 - [ADR 0004: Creator Matching and Independent Product Resolution](adr/0004-creator-matching-and-independent-product-resolution.md)
   (Proposed)
+- [ADR 0005: Exact Concrete Product Type Identity](adr/0005-exact-concrete-product-type-identity.md)
+  (Proposed)
 
 ## Building the design document
 
