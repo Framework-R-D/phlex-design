@@ -119,7 +119,8 @@ assume it has been fixed or prescribe a migration for such configurations.
 Ultimately the writer should preserve each product's creator and stage and
 support multiple independently provided `product_store` messages sharing a
 `(product creator, stage, data_cell_index)` without requiring a single `write()`
-call per cell (`form/form_module.cpp`, `form/form/form_writer.cpp`). Neither
+call per cell (`form/form_module.cpp`, `form/form/form_writer.cpp`,
+[#1145][issue-1145]). Neither
 that deferred FORM work nor the source alias limitation changes `phlex::core`'s
 distinction between a product's creator and a provider that reconstitutes it.
 
@@ -134,4 +135,5 @@ type rules of ADR 0001 in this issue's scope.
 [issue-1082]: https://github.com/Framework-R-D/phlex/issues/1082
 [issue-1143]: https://github.com/Framework-R-D/phlex/issues/1143
 [issue-1144]: https://github.com/Framework-R-D/phlex/issues/1144
+[issue-1145]: https://github.com/Framework-R-D/phlex/issues/1145
 [discussion-506]: https://github.com/orgs/Framework-R-D/discussions/506#discussioncomment-16522667
