@@ -59,7 +59,7 @@ An omitted suffix criterion accepts any suffix, :cpp:`.suffix = ""` matches only
 Creator matching
 ^^^^^^^^^^^^^^^^
 
-Proposed ADR 0004 for `Phlex #1094 <https://github.com/Framework-R-D/phlex/issues/1094>`_ would match a supplied creator criterion against the whole name of the :term:`product creator` recorded in the product specification, not the name of a node that only retrieves the product.
+Proposed ADR 0004 for `Phlex #1094 <https://github.com/Framework-R-D/phlex/issues/1094>`_ would match a supplied creator criterion against the whole :term:`node name` of the :term:`product creator` recorded in the product specification, not the name of a node that only reconstitutes the product.
 For example, ``reco:find_hits`` identifies a qualified creator; ``find_hits`` identifies only the unqualified creator of that name.
 Omitting the creator criterion imposes no creator filter, but omitting a plugin label within a supplied name does not act as a wildcard.
 Explicit wildcard matching is deferred.
@@ -89,8 +89,8 @@ Identifier restrictions in product specifications
 --------------------------------------------------
 
 A Phlex :term:`identifier` starts with an ASCII letter and contains only ASCII letters, digits, or underscores after that. C++ and Python keywords are allowed.
-This rule applies to each named component of an algorithm name, a non-empty suffix, a stage name, and a data-layer name element. An absent plugin label and an explicit empty suffix are not identifiers.
-A qualified algorithm name is ``plugin_label:algorithm``; an unqualified name is just ``algorithm``. See ADR 0001 for the distinction between construction, validation, and matching.
+This rule applies to each named component of a :term:`node name` (:term:`plugin label` and :term:`algorithm name`), a non-empty suffix, a stage name, and a data-layer name element. An absent plugin label and an explicit empty suffix are not identifiers.
+A qualified node name is ``plugin_label:algorithm_name``; an unqualified node name is ``algorithm_name``. See ADR 0001 for the distinction between construction, validation, and matching.
 
 ``CURRENT`` is lexically valid and can stand for the current stage in selectors and explicit provider output declarations.
 It is reserved rather than a valid name for the running stage or a stage advertised by an implicit provider.

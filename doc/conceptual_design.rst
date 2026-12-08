@@ -64,7 +64,7 @@ Various framework aspects are demonstrated by that figure:
 
    *computational graph*
       The computational graph is the part of the data-flow graph that performs the user-facing computations of the configured workflow.
-      The computational graph does not include providers, preservers, or the framework driver. 
+      The computational graph does not include providers, preservers, or the framework driver.
       The computational graph can be disjoint: a workflow may contain parts that are independent of each other.
       In :numref:`workflow` the computational graph is formed by the unshaded nodes.
 
@@ -74,8 +74,8 @@ Each data product is also indexed, thus associating it with a particular data ce
 .. graphviz:: work-flow.gv
    :caption: A fictitious workflow showing how HOFs are used in a Phlex program.
              Each unshaded node represent a HOF bound to a user-defined algorithm.
-             The top part of the box shows the configured name of the node; the bottom part shows higher-order function invoked, and the name of the user-defined algorithm that is bound to it.
-             The algorithm name is shaded in blue.
+             The top part of the box shows the configured name of the node; the bottom part shows higher-order function invoked, and the user-defined algorithm function bound to it.
+             The function symbol is shaded in blue.
              Each user-defined algorithm operates on arguments received from the incoming arrows to the node: data products are passed along solid arrows; objects that provide access to resources are passed along dashed arrows.
              Whereas single-dotted lines indicate communication of data through the framework's IO system, double-dotted lines denote communication of data with entities not directly related to the framework.
              See text for workflow details.

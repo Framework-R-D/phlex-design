@@ -22,10 +22,10 @@ Handle-accessible provenance and metadata
 5. The data product itself should be accessible through the handle.
 6. The index of the data cell to which the product belongs should be accessible through the handle.
 7. The data-product concept modeled by the concrete data-product type should be accessible through the handle.
-8. The creator name should be accessible through the handle, including:
+8. The :term:`product creator` should be accessible through the handle, including:
 
-   - algorithm name
-   - plugin label, if the creator is qualified
+   - :term:`algorithm name`
+   - :term:`plugin label`, if the creator is qualified
 9. The product suffix should be accessible through the handle.
 10. The stage name should be accessible through the handle.
 11. Users should not explicitly invoke anything that creates a handle; the framework creates handles as needed.

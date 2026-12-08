@@ -11,12 +11,18 @@ This file will be updated periodically, both by the Phlex team and by AI agents,
 **Identifier**:
 A non-empty string beginning with an ASCII letter and containing only ASCII letters, digits, and underscores thereafter; C++ and Python keywords are allowed.
 
+**Node name**:
+The registered name of a node in a workflow graph: either an Algorithm name (`algorithm_name`), or a Plugin label and an Algorithm name separated by a colon (`plugin_label:algorithm_name`).
+It names the configured graph entity, not the function that implements it.
+_Avoid_: creator name
+
 **Algorithm name**:
-The registered name of an algorithm: either an Identifier, or a Plugin label and an Identifier separated by a colon (`plugin_label:algorithm`). It names the configured graph entity, not necessarily the function that implements it.
-_Avoid_: node name, creator name
+The required unqualified Identifier component of a Node name (`algorithm_name` in `algorithm_name` or `plugin_label:algorithm_name`).
+In earlier documentation, _algorithm name_ referred to the entire Node name rather than only this unqualified component.
 
 **Plugin label**:
-The optional first component of an Algorithm name. For an algorithm registered by a configured component, it is the label the configuration gives that component under `modules` or `sources`.
+The optional first component of a Node name.
+For a node registered by a configured component, it is the label the configuration gives that component under `modules` or `sources`.
 _Avoid_: module label, plugin name, plugin qualifier
 
 ### Execution
@@ -63,8 +69,9 @@ The complete identifying description of a created data product, including a pres
 Its identifying metadata may be distributed across the product label and its data-cell context; a partial label alone is not the complete specification.
 
 **Product creator**:
-The Algorithm name of the node that created the data product. A node that only
-retrieves an existing product is not its creator.
+The Node name recorded as the origin of a data product: the creating computational node's Node name, or the Node name supplied as creator when a provider introduces a new product.
+A provider that reconstitutes an existing product preserves its recorded creator and is never its creator.
+_Avoid_: creator name, product source
 
 **Product selector**:
 A value carrying criteria for matching product specifications. An omitted layer criterion matches any layer; a supplied layer name must be non-empty.

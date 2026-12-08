@@ -71,8 +71,8 @@ Glossary
         Its identifying metadata may be distributed across the product label and its data-cell context; a partial label alone is not the complete specification.
 
     Product creator
-        The :term:`algorithm name` of the node that created the data product.
-        A node that only retrieves an existing product is not its creator.
+        The :term:`node name` recorded as the origin of a data product: the creating computational node's :term:`node name`, or the :term:`node name` supplied as creator when a provider introduces a new product.
+        A provider that reconstitutes an existing product preserves its recorded creator and is never its creator.
 
     Input resolution
         Determining which available products satisfy a node's input :term:`product selector` and whether they can be used without ambiguity.
@@ -93,13 +93,16 @@ Glossary
     Identifier
         A non-empty string beginning with an ASCII letter and containing only ASCII letters, digits, and underscores thereafter; C++ and Python keywords are allowed.
 
+    Node name
+        The registered name of a node in a workflow graph: either an :term:`algorithm name` (``algorithm_name``), or a :term:`plugin label` and an :term:`algorithm name` separated by a colon (``plugin_label:algorithm_name``).
+        It names the configured graph entity, not the function that implements it.
+
     Algorithm name
-        The registered name of an algorithm: either an :term:`identifier`, or a :term:`plugin label` and an :term:`identifier` separated by a colon (``plugin_label:algorithm``).
-        It names the configured graph entity, not necessarily the function that implements it.
+        The required unqualified :term:`identifier` component of a :term:`node name` (``algorithm_name`` in ``algorithm_name`` or ``plugin_label:algorithm_name``) [#algorithm-name]_.
 
     Plugin label
-        The optional first component of an :term:`algorithm name`.
-        For an algorithm registered by a configured component, it is the label the configuration gives that component under ``modules`` or ``sources``.
+        The optional first component of a :term:`node name`.
+        For a node registered by a configured component, it is the label the configuration gives that component under ``modules`` or ``sources``.
 
     Index set
         A mathematical set that provides the indexes of an indexed family.
@@ -174,3 +177,4 @@ Glossary
 .. rubric:: Footnotes
 
 .. [#data-set] In earlier documentation, the term *data product set* was used for this concept.
+.. [#algorithm-name] In earlier documentation, *algorithm name* referred to the entire :term:`node name` rather than only its unqualified :term:`identifier` component.

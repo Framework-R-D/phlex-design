@@ -119,7 +119,7 @@ The metadata are stored along with the data in the framework output file, and th
 The data products created by an algorithm are associated with metadata that identify the algorithm that created them.
 Such metadata include:
 
-- the :term:`product creator`, the algorithm name of the node that created the data product
+- the :term:`product creator`, the :term:`node name` recorded as the origin of the data product
 - an identifier for the *data cells* with which the data product is associated (e.g. `Spill`, `Run`, `Calibration Interval`, or other experiment-defined layer)
 - the *stage name*, which identifies the producing Phlex processing stage and distinguishes its products from otherwise identically labeled products of other stages
 - an individual *suffix* for the data product (which may be empty), to distinguish between multiple products of the same type created by the same algorithm.
