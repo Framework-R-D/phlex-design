@@ -51,8 +51,9 @@ The complete identifying context also includes the layer and data-cell context a
 The creator is required; the suffix is either explicitly empty or named. An unspecified type is an exact value, not a wildcard.
 The textual form is ``creator/suffix``, including the slash in ``creator/`` for an empty suffix. The type is not serialized by that text form.
 
-A :cpp:`product_selector` is a set of matching criteria, not an exact product key.
-An omitted suffix criterion accepts any suffix, :cpp:`.suffix = ""` matches only an empty suffix, and a named suffix matches only the same name.
+A :cpp:`product_selector` is a set of criteria for matching against :cpp:`product_specification`s.
+
+An omitted criterion matches any value for that criterion.
 
 1. Only the data-product concept will be unconditionally required, and that could be calculated by the framework.
 2. It is a framework-graph initialization error if the `product_selector` object resolves to multiple data products.
@@ -74,7 +75,7 @@ Identifier restrictions in product specifications
 
 A Phlex :term:`identifier` starts with an ASCII letter and contains only ASCII letters, digits, or underscores after that.
 This rule applies to each named component of a :term:`node name` (:term:`plugin label` and :term:`algorithm name`), a non-empty suffix, a stage name, and a data-layer name element. An absent plugin label and an explicit empty suffix are not identifiers.
-A qualified node name is ``plugin_label:algorithm_name``; an unqualified node name is ``algorithm_name``. See ADR 0001 for the distinction between construction, validation, and matching.
+A qualified node name is textually represented as ``plugin_label:algorithm_name``; an unqualified node name as ``algorithm_name``. See ADR 0001 for the distinction between construction, validation, and matching.
 
 ``CURRENT`` is lexically valid and can stand for the current stage in selectors and explicit provider output declarations.
 It is reserved rather than a valid name for the running stage or a stage advertised by an implicit provider.
