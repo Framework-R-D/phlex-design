@@ -144,12 +144,12 @@ The accepted target contract is:
   named component obeying identifier syntax. Empty text, `:algorithm_name`,
   `plugin_label:`, and multiple colons are invalid. Formatting emits the same
   grammar.
-- The plugin label is not necessarily the label of a loaded module. For a node
-  registered by a configured component it is the label that the configuration
-  gives that component under `modules` or `sources`. A declared product
-  creator's plugin label is validated as an identifier; this validation alone
-  does not establish that the name is the product's actual creator.
-- Existing implicit text conversions remain. `match()` remains exact equality
+- For a node registered by a configured component, the plugin label is the
+  label that the configuration gives that component under `modules` or
+  `sources`. A declared product creator's plugin label is validated as an
+  identifier; this validation alone does not establish that the name is the
+  product's actual creator.
+- Existing implicit text conversions remain. `match()` retains exact equality
   of the whole node name; an unqualified `algorithm_name` does not match every
   plugin-qualified node name.
 
@@ -218,9 +218,9 @@ Normal invariants apply to usable objects and successful copy/move destinations.
 Moved-from identifiers, and aggregates containing them, guarantee only safe
 destruction. An engaged optional in a move source does not prove its moved-from
 identifier is usable. Callers must not inspect, compare, format, or hash those
-sources, or rely on self-move preserving a usable name. This retains the existing
-leaf policy rather than adding copying moves, source-name retention, or a reset
-to an otherwise forbidden empty algorithm/creator.
+sources, or rely on self-move preserving a usable name. This retains the existing moved-from policy of `identifier` and
+`identifier_or_empty` rather than adding copying moves, source-name retention,
+or a reset to an otherwise forbidden empty algorithm/creator.
 
 Malformed text must fail construction rather than produce a usable malformed
 object, and every such failure from a `node_name` or its parts is a
@@ -350,9 +350,7 @@ link. Useful entry points, all relative to that repository, are:
 The architectural context is also described in the existing
 [registration chapter](../doc/ch_conceptual_design/registration.rst),
 [data organization chapter](../doc/ch_conceptual_design/data_organization.rst),
-and [domain glossary](../GLOSSARY.md). The registration chapter's suggestion
-that an omitted selector suffix is equivalent to empty conflicts with the current
-selector model; it must not erase the distinction recorded here. These references
+and [domain glossary](../GLOSSARY.md). These references
 provide supporting evidence, not prerequisites to understand this decision.
 
 ## Consequences and Collaborator Obligations
@@ -430,7 +428,7 @@ not necessary to establish the accepted invariants.
 
 This ADR does not decide the full uniqueness scope of registered names, exact
 versus structural type matching policy for every consumer, persistent-label
-encoding, or aggregate exception-safety improvements. [Proposed ADR 0002](0002-concept-conversion-registration-and-identity.md)
+encoding, or aggregate exception-safety improvements. [Proposed ADR 0002](0002-concept-translation-registration-and-identity.md)
 addresses translator placement and provenance without relaxing the required
 creator invariant. [Proposed ADR 0004](0004-creator-matching-and-independent-product-resolution.md)
 describes creator matching and input resolution for

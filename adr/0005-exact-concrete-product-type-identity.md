@@ -36,7 +36,7 @@ or [Phlex #1094](https://github.com/Framework-R-D/phlex/issues/1094).
   inputs by their concrete type, normally derived from the registered callable,
   even when the initial configuration omits it. This does not decide the future
   concept matching or automatic translator placement described in
-  [ADR 0002](0002-concept-conversion-registration-and-identity.md).
+  [ADR 0002](0002-concept-translation-registration-and-identity.md).
 - Validate at the type-erased provider boundary that the supplied product value
   has the declared concrete type; mismatches must be reported rather than
   entering the product store under a misleading specification.

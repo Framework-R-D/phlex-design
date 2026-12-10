@@ -52,4 +52,3 @@ To illustrate the how a provider function is registered with Phlex, we use the f
 This registers a provider that creates a :product:`SimDepos` data product associated with each data cell in the *Spill* data layer.
 Here the provider introduces a new product and supplies ``"fake_sim_depos"`` as the :term:`product creator` (the creator supplied via ``output_product`` need not match the provider's own graph :term:`node name`).
 The output has an explicitly empty suffix.
-A provider that reconstitutes an existing product from a file is never its creator; it preserves the creator recorded on that product.

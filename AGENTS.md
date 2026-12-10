@@ -6,9 +6,10 @@ repositories.
 
 ## Read By Task
 
-- **Terminology**: read [GLOSSARY.md](GLOSSARY.md) for shared domain language.
-  When changing a definition, consult the
-  [glossary](doc/appendices/glossary.rst) and keep corresponding entries aligned.
+- **Policy**: follow the
+  [documentation policy](README.md#documentation-policy) in `README.md`.
+- **Terminology**: read [GLOSSARY.md](GLOSSARY.md) for shared domain language,
+  keeping it aligned with [doc/appendices/glossary.rst](doc/appendices/glossary.rst).
 - **Design**: start at [doc/index.rst](doc/index.rst) and follow its conceptual
   or technical design chapter to the relevant section before changing a design
   claim.
@@ -30,10 +31,6 @@ repositories.
   agreements.
 - **Cross-repository work**: identify every affected repository and follow each
   target's local instructions, build, formatting, and test requirements.
-- **OpenSpec**: when using OpenSpec, read
-  [openspec/config.yaml](openspec/config.yaml) for workflow guidance and the
-  relevant change's proposal, specifications, design, and tasks for its scope
-  and recorded progress.
 - **Sphinx**: before editing or building the design document, read
   [doc/AGENTS.md](doc/AGENTS.md) for local guidance and
   [README.md](README.md) for build setup. Use the build configuration for
@@ -41,12 +38,10 @@ repositories.
 
 ## Evidence
 
-Identify the source and status of each existing-behavior claim you change.
-Describe proposed behavior as proposed; verify current implementation claims
-against the target repository's code and tests. Plans and task checkboxes record
-intent and progress, not proof of implemented behavior. When sources conflict,
-report the conflicting paths and scopes before presenting either claim as settled.
-
-For overlapping work, consult relevant planning documents, including
-[OpenSpec changes](openspec/changes/), regardless of your planning workflow.
-Assess their authority by evidence and agreement status.
+Follow the [documentation policy](README.md#documentation-policy) when deciding
+whether content belongs in `doc/` or `adr/`.
+When recording implementation context or evidence in ADRs or other planning
+notes, verify current implementation claims against the target repository's
+code and tests rather than treating plans or task checkboxes as proof.
+When sources conflict, report the conflicting paths and scopes before
+presenting either claim as settled.

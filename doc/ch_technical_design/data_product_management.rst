@@ -54,31 +54,15 @@ The textual form is ``creator/suffix``, including the slash in ``creator/`` for 
 A :cpp:`product_selector` is a set of matching criteria, not an exact product key.
 An omitted suffix criterion accepts any suffix, :cpp:`.suffix = ""` matches only an empty suffix, and a named suffix matches only the same name.
 
-.. _selector-creator-matching:
-
-Creator matching
-^^^^^^^^^^^^^^^^
-
-Proposed ADR 0004 for `Phlex #1094 <https://github.com/Framework-R-D/phlex/issues/1094>`_ would match a supplied creator criterion against the whole :term:`node name` of the :term:`product creator` recorded in the product specification, not the name of a node that only reconstitutes the product.
-For example, ``reco:find_hits`` identifies a qualified creator; ``find_hits`` identifies only the unqualified creator of that name.
-Omitting the creator criterion imposes no creator filter, but omitting a plugin label within a supplied name does not act as a wildcard.
-Explicit wildcard matching is deferred.
-The merged baseline described by the issue matches either name component; the proposal would replace that behavior without a fallback.
-An inspected framework checkout contains uncommitted work toward exact matching; this is not evidence that the proposal has been merged.
-
-Layer and ambiguity
-^^^^^^^^^^^^^^^^^^^
-
-An omitted layer criterion imposes no layer filter where omission is supported. That does not guarantee that a provider with an unresolved input layer will receive indices from all layers: the current unresolved route receives no concrete indices. See `Phlex #1082 <https://github.com/Framework-R-D/phlex/issues/1082>`_.
-
-The current producer catalog rejects competing matches that differ in producer node name, suffix, or structurally compared type. It can accept several candidates with the same node name, suffix, and type, whose layers may differ.
-Adding a criterion can resolve some ambiguities, but ADR 0004 does not change layer filtering, routing, or lookup precedence.
-The broader concept-aware policy in the `Phlex #391 agreement <https://github.com/Framework-R-D/phlex/issues/391#issuecomment-4034321916>`_ is a design target, not a claim about the current catalog; the `#506 meeting notes <https://github.com/orgs/Framework-R-D/discussions/506#discussioncomment-16522667>`_ contrast an absent-layer query presenting any matching products with treating multiple matches as ambiguous.
-How these sources apply to layer and path ambiguity remains open, including how to distinguish product matches from routes and cell associations.
-The `Phlex #398 agreement <https://github.com/Framework-R-D/phlex/issues/398#issuecomment-4048454395>`_ on a transform result associated with every unrelated input layer is unchanged.
-Separate inputs may intentionally select the same product; this does not mean one input can silently choose among ambiguous matches.
-
-Proposed ADR 0005 separately describes a future exact concrete-type identity and matching contract; it is not the accepted structural :cpp:`type_id` equality of ADR 0001 or an implemented change.
+1. Only the data-product concept will be unconditionally required, and that could be calculated by the framework.
+2. It is a framework-graph initialization error if the `product_selector` object resolves to multiple data products.
+3. Ambiguities can be resolved by specifying additional fields.
+4. This implies that a working Phlex job may fail once a user adds another data product whose specification matches an existing `product_selector`.
+5. Duplicate specifications, as resolved from `product_selector` objects, of the same input data product will be allowed.
+6. A `product_selector` with an absent layer specification implies that any data products matching the query will be presented to the node.
+7. The data layers of data products processed by an algorithm do not necessarily need to be known before forming the data-flow graph.
+8. If the fields in the `product_selector` are sufficient to unambiguously connect one node to another, the data layer does not need to be known ahead of time.
+9. The user must specify a product's data layer, or equivalent disambiguating information using other `product_selector` fields, to guarantee that only products associated with that layer will be processed.
 
 Data-layer semantics for transforms
 -----------------------------------
@@ -88,19 +72,12 @@ If a transform algorithm receives input data products from unrelated data layers
 Identifier restrictions in product specifications
 --------------------------------------------------
 
-A Phlex :term:`identifier` starts with an ASCII letter and contains only ASCII letters, digits, or underscores after that. C++ and Python keywords are allowed.
+A Phlex :term:`identifier` starts with an ASCII letter and contains only ASCII letters, digits, or underscores after that.
 This rule applies to each named component of a :term:`node name` (:term:`plugin label` and :term:`algorithm name`), a non-empty suffix, a stage name, and a data-layer name element. An absent plugin label and an explicit empty suffix are not identifiers.
 A qualified node name is ``plugin_label:algorithm_name``; an unqualified node name is ``algorithm_name``. See ADR 0001 for the distinction between construction, validation, and matching.
 
 ``CURRENT`` is lexically valid and can stand for the current stage in selectors and explicit provider output declarations.
 It is reserved rather than a valid name for the running stage or a stage advertised by an implicit provider.
-
-Borrowed conversion results
----------------------------
-
-A borrowed conversion result refers to storage owned by the input product. Keeping the result object or its data-cell index alive does not keep that storage alive.
-The conversion record's declaration alone does not retain the source. The explicit path under review does not extend source lifetime on behalf of a borrowed result.
-Proposed ADR 0003 would retain the input store only for borrowed results, including across chains of borrowing conversions. This would be a lifetime guarantee, not a provenance field.
 
 .. only:: html
 

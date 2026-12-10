@@ -39,8 +39,9 @@ this proposal.
     creator; it preserves the product's recorded creator.
   An unqualified node name (`algorithm_name`) has no plugin label; it does not
   match any qualified node name (`plugin_label:algorithm_name`), and the
-  consumer's plugin label is not inferred. The required creator and exact
-  product-key rules of [ADR 0001][adr-0001] are unchanged.
+  consumer's plugin label is not inferred. The `product_specification`
+  invariants of [ADR 0001][adr-0001]—including the required **product creator**
+  and exact specification equality—are unchanged.
 - Apply the same meaning in C++, configuration, and Python, without falling back
   to matching either component. For example, a consumer that meant the creator
   `reco:find_hits` must now name it explicitly. If it meant any creator under
@@ -78,11 +79,12 @@ creator criterion, the second observer must still report ambiguity if both
 `reco:find_hits` and `other:find_hits` are competing matches under the applicable
 lookup rules. The result is the same whichever observer is resolved first.
 
-Comparing two selector criteria is not the same as resolving a product. On the
-creator field alone, an omitted criterion admits everything a supplied criterion
-admits, but not the reverse; two supplied criteria admit the same creators only
-if equal. That comparison must not stand in for resolving an input against
-the product's recorded metadata.
+Comparing two product selectors is not the same as resolving an input against
+available products. Considering only the `creator` field, a selector that omits
+`creator` matches every creator matched by a selector that supplies one, but not
+the reverse; two selectors that each supply a `creator` field match the same
+creators if and only if their `creator` fields are equal. That comparison must
+not stand in for resolving an input against the products' recorded metadata.
 
 ### Scope and current limitations
 

@@ -66,7 +66,6 @@ Specifically, in the registration statement above, we have the following:
 
         In the registration code above, this is achieved by the construction of a :cpp:`product_selector` with the appropriate arguments.
         The example selects products from "calibrate_wires" in the "spill" layer whose suffix is explicitly empty.
-        In the proposed design, a supplied creator matches the whole name of the :term:`product creator` (for example, ``reco:calibrate_wires`` for a qualified name). See :ref:`selector-creator-matching` for the distinction from current behavior.
         Omitting :cpp:`.suffix` instead accepts any suffix. A named criterion such as :cpp:`.suffix = "GoodHits"` matches only that name.
 
    :cpp:`output_product_suffixes(...)`
