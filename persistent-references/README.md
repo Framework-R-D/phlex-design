@@ -10,6 +10,7 @@ The work started by asking what a reference *is* in Phlex and concluded that it 
 
 | Order | Document | Role | Read when |
 | --- | --- | --- | --- |
+| Pre-read | [Team discussion pre-read](persistent-references-design-discussion.md) | what the prototype demonstrates, what is unproven, and the three decisions the team needs to make | preparing for the team discussion |
 | 1 | this file | map, decision ledger, status | always |
 | 1a | [runtime-contract-2026-11-30.md](runtime-contract-2026-11-30.md) | accepted bounded gate 1 working contract, five-association consumer, two-target boundary case, recorded decisions and runtime acceptance cases | continuing the runtime-contract work; not normative team adoption |
 | 1b | [gate-2-runtime-evidence-2026-11-30.md](gate-2-runtime-evidence-2026-11-30.md) | completed bounded Gate 2 experiment on the preserved November 30 main base, RT-1 through RT-8 evidence and integration obligations | Gate 2 completion or preparation for separately authorized Gate 3 work |
@@ -71,9 +72,21 @@ Gate 2's acceptance criteria are met for the requested bounded runtime experimen
 
 Reviewed output-domain and filtered-slot defects were corrected without shrinking the examples. Additional regressions distinguish same-type and different-type publishers in different cells and actual current/old-stage edge assignment; qualified handle metadata and known producer-layer matching were also corrected. Generic filtered cross-layer scheduling is deferred with the user-selected diagnostic and tracked in [framework issue #1157](https://github.com/Framework-R-D/phlex/issues/1157). Fresh upstream source was checked at `ad00618ae968c09ff0e66fc905a55c5c2cfca3b7`, but no upstream merge or end-to-end upstream reproduction is claimed; integration must rerun that issue's ordinary scalar regression. The model remains a candidate implementation, the core remains a validation prototype, and Gates 3–5 and normative promotion remain unapproved.
 
+### 2026-12-11 — implementation branch published; team discussion pending
+
+The [team discussion pre-read](persistent-references-design-discussion.md) asks the team to pick a first DUNE workflow, define what a written association guarantees about its targets, and agree on a release test. The working design remains on [`persistent-refs-proposal`](https://github.com/Framework-R-D/phlex-design/tree/persistent-refs-proposal) ([design PR #80](https://github.com/Framework-R-D/phlex-design/pull/80)); neither the proposal nor the prototype has been adopted on `main`.
+
+The companion Phlex branch [`persistent-refs-implementation`](https://github.com/Framework-R-D/phlex/tree/persistent-refs-implementation) is published upstream at [`aa1d4651`](https://github.com/Framework-R-D/phlex/commit/aa1d4651bf1988d952167e78dfa29d35f158f3a5). It contains the bounded in-memory runtime work and the PR snapshots below. Its recorded FORM-enabled rebuild passed **172/172** configured tests, including the ordinary filtered-ancestor case. This does not demonstrate association persistence, gathering targets from descendant cells, or filtered cross-layer consumers of resolved associations.
+
+| Phlex PR | What the implementation branch contains | Standalone status as of 2026-12-11 |
+| --- | --- | --- |
+| [#1140](https://github.com/Framework-R-D/phlex/pull/1140) | The agent-guidance changes through exact PR head `5bc65990`, the integration baseline. | Open; not merged into `main`. |
+| [#1159](https://github.com/Framework-R-D/phlex/pull/1159) | The qualified-handle type-ID fix, applied as `9b4f1d41`. The branch still contains the unrelated non-handle test. | The [reviewer requested removal of the duplicate test](https://github.com/Framework-R-D/phlex/pull/1159#discussion_r4879758374); [PR head `0faa3178`](https://github.com/Framework-R-D/phlex/commit/0faa317895f79b55b0465892815d8f6383c3ce75) removes it. Otherwise ready for `main` from a code and CI standpoint; GitHub still reports `BLOCKED`, with no approval and the addressed thread unresolved. |
+| [#1161](https://github.com/Framework-R-D/phlex/pull/1161) | The original filtered-ancestor patch, applied as `6d1537ba` and integrated at `12edfe0f`; not the exact standalone PR HEAD `0db53035`. | **Tabled.** The [reviewer recommended deferring it](https://github.com/Framework-R-D/phlex/pull/1161#issuecomment-7624269925) until the experimental filtering design can be revisited. The PR and [issue #1157](https://github.com/Framework-R-D/phlex/issues/1157) remain open; inclusion on the experimental branch is not a decision to merge. |
+
 ## 4. Decision ledger
 
-Current checkpoint, 2026-12-10: Gate 2 is complete for the bounded runtime experiment, with final normal/coverage suites, scoped hooks and independent source review recorded in [the evidence ledger](gate-2-runtime-evidence-2026-11-30.md). The November cutoff remains historical evidence there. This completion does not claim normative adoption, publication, upstream integration or reference-product persistence; the next substantial experiment is the separately authorized Gate 3 FORM spike.
+The bounded runtime experiment is complete; see the [December 11 checkpoint](#2026-12-11--implementation-branch-published-team-discussion-pending) for the published implementation and the [evidence ledger](gate-2-runtime-evidence-2026-11-30.md) for the original acceptance results. The next proposed experiment is the Gate 3 FORM round-trip. Neither normative adoption nor that persistence work has been approved.
 
 Status values: **proposed** (in the current design, awaiting team review), **adopted** (recorded agreement in `../design_agreements.md` or `../doc/`), **open** (unresolved or not yet implemented), **done** (implemented and verified in the validation branch, not necessarily adopted), **superseded** (an earlier position replaced; the replacement is named).
 

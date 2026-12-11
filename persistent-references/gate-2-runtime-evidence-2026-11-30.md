@@ -2,6 +2,8 @@
 
 Status: **Gate 2 acceptance criteria met on 2026-12-10 for the bounded runtime experiment**. This is the evidence-backed completion disposition for the user's requested Gate 2 work under [the accepted Gate 1 contract](runtime-contract-2026-11-30.md#6-recorded-gate-1-decisions), not a claim of subsequent human review or normative team adoption. Gates 3–5 remain unapproved. No commit, push, PR, merge, rebase or persistence implementation is authorized by this completion.
 
+This ledger preserves the December 10 acceptance evidence before branch integration. The [December 11 checkpoint](README.md#2026-12-11--implementation-branch-published-team-discussion-pending) records the published integration branch, its separate 172-test result, and the current PR dispositions.
+
 ## 0. Current checkpoint — 2026-12-10
 
 The implementation worktree remains on `persistent-references-gate2-2026-11-30`, based on `5542be60`; upstream has not been merged. Final post-format verification passed the complete normal suite **171/171** in `19.78 sec` and the independently configured GCC coverage/FORM suite **171/171** in `47.89 sec`. Both runs use arm64 image `cef34af082d2`, explicit `/entrypoint.sh` activation, GCC 15.3.0 and CMake 4.4.4. Scoped hooks pass. Five compile controls/rejections pass, including a valid two-output tuple fixture; the public unfold probe rejects in existing constructor reflection before the dedicated node guard. The optional `cppyy` version remains below the configured minimum and is not represented by the configured test inventory.
