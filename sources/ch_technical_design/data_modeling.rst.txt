@@ -12,5 +12,6 @@ Data Modeling
 A data-product concept can be modeled by multiple concrete data-product types.
 A concrete data-product type may model more than one data-product concept.
 
+See :numref:`ch_technical_design/role_of_data_product_concepts:The Role of Data Product Concepts` for the registration and membership model.
 The specification of input data products must support data-product concepts.
 This may include an optional explicit specification of the data-product concept.

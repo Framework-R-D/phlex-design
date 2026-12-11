@@ -6,22 +6,22 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>4.3. The Role of Data Product Concepts &#8212; Phlex 0.4.alpha (8f9b25c) documentation</title>
+    <title>4.3. The Role of Data Product Concepts &#8212; Phlex 0.4.alpha (2742bd7) documentation</title>
     <link rel="stylesheet" type="text/css" href="../static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../static/phlexframework.css?v=47741a9d" />
     <link rel="stylesheet" type="text/css" href="../static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
     <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
-    <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
     <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/need_links.css?v=2150a916" />
     <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
+    <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
     <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
+    <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
     <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/modern.css?v=803738c0" />
     
     <script src="../static/jquery.js?v=5d32c60e"></script>
     <script src="../static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../static/documentation_options.js?v=06d7bf35"></script>
+    <script src="../static/documentation_options.js?v=52d57d29"></script>
     <script src="../static/doctools.js?v=9bcbadda"></script>
     <script src="../static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
@@ -51,7 +51,7 @@
         <li class="right" >
           <a href="program_startup.html" title="4.2. Program Startup"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">Phlex 0.4.alpha (8f9b25c) documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">Phlex 0.4.alpha (2742bd7) documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../supporting_design.html" accesskey="U"><span class="section-number">4. </span>Technical Design</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href=""><span class="section-number">4.3. </span>The Role of Data Product Concepts</a></li> 
       </ul>
@@ -64,16 +64,36 @@
             
   <section id="the-role-of-data-product-concepts">
 <h1><span class="section-number">4.3. </span>The Role of Data Product Concepts<a class="headerlink" href="#the-role-of-data-product-concepts" title="Link to this heading">¶</a></h1>
+<p>A <a class="reference internal" href="../appendices/glossary.html#term-Data-product-concept"><span class="xref std std-term">data-product concept</span></a> names an abstraction, not a particular in-memory representation of a data product.
+A concept can be modeled by several concrete types, and a concrete type can model several concepts; these types are called members of the concept.
+The concrete type alone therefore does not uniquely identify a concept.</p>
+<section id="concept-registration">
+<h2><span class="section-number">4.3.1. </span>Concept registration<a class="headerlink" href="#concept-registration" title="Link to this heading">¶</a></h2>
+<p>The framework provides an owning registry keyed by the immutable, non-empty name of each concept.
+An existing concrete type can be associated with a concept without changing that type’s definition.</p>
+<p>A second call to the registration interface using the same name adds the new concrete types to the existing concept rather than replacing it.
+Redundant additions of the same concrete type to a given concept are ignored.
+Membership queries name the concept explicitly. There is no reverse lookup that chooses a preferred concept for a type.</p>
+<p>Registry operations synchronize access made through the registry, not access through a concept pointer after lookup returns.
+Callers must coordinate such access with registry writes and other mutation of the concept.</p>
+</section>
+<section id="translation-records">
+<h2><span class="section-number">4.3.2. </span>Translation records<a class="headerlink" href="#translation-records" title="Link to this heading">¶</a></h2>
+<p>Translation records belong to the data-product concept whose concrete types they connect.
+Each record contains the translation name, the payload for the translation function, and a declaration of whether the result owns or borrows its storage.
+The record is keyed by the ordered pair of source and target concrete types. These types must be distinct and must both already model the concept.
+A concept allows at most one record for each ordered pair; a translation in the reverse direction has its own record.
+Duplicate concept registration merges concrete types, not translation records.</p>
+<p>See <a class="reference internal" href="task_management.html#translator-node-execution"><span class="std std-ref">Translators</span></a> for how translator nodes execute translations.</p>
 <div class="admonition-todo admonition" id="id1">
 <p class="admonition-title">Todo</p>
 <ul class="simple">
-<li><p>Describe IO interface use of data product concepts.</p></li>
-<li><p>Describe how <em>translators</em> are related to data product concepts.</p></li>
-<li><p>Describe how the IDL and code generation supports data product concepts.</p></li>
-<li><p>Explain how users can associated pre-existing concrete data product types with data product concepts.</p></li>
-<li><p>Explain how data product concepts are registered with the framework.</p></li>
+<li><p>Describe how IO uses and persists data-product concepts.</p></li>
+<li><p>Describe how the IDL and code generation support data-product concepts.</p></li>
+<li><p>Define the behavior when there is an attempt to register multiple translation functions for the same translation task.</p></li>
 </ul>
 </div>
+</section>
 </section>
 
 
@@ -86,6 +106,17 @@
             <p class="logo"><a href="../index.html">
               <img class="logo" src="../static/phlex-logo.svg" alt="Logo of Phlex"/>
             </a></p>
+  <div>
+    <h3><a href="../index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">4.3. The Role of Data Product Concepts</a><ul>
+<li><a class="reference internal" href="#concept-registration">4.3.1. Concept registration</a></li>
+<li><a class="reference internal" href="#translation-records">4.3.2. Translation records</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
   <div>
     <h4>Previous topic</h4>
     <p class="topless"><a href="program_startup.html"
@@ -129,14 +160,14 @@
         <li class="right" >
           <a href="program_startup.html" title="4.2. Program Startup"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">Phlex 0.4.alpha (8f9b25c) documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">Phlex 0.4.alpha (2742bd7) documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../supporting_design.html" ><span class="section-number">4. </span>Technical Design</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href=""><span class="section-number">4.3. </span>The Role of Data Product Concepts</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2025, Fermi Forward Discovery Group, LLC.
-      Last updated on Sep 04, 2026.
+      Last updated on Dec 11, 2026.
       Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
     </div>
   </body>

@@ -16,10 +16,10 @@ Once the computational and provider nodes have been created, the graph assembly 
 
 First, computational nodes whose output data products satisfy the input requirements of other computational nodes are connected forming a graph.
 For each input port on each computational node, a search for a matching output port on another computational node is performed.
-Each input port has associated a creator name, a product suffix, a data layer, a concrete data-product type and a data-product concept.
-For a successful match, there must be a match for the creator name, product suffix, data layer and data-product concept.
+Each input port has an associated :term:`product creator`, product suffix, data layer, concrete data-product type, and data-product concept.
+For a successful match, there must be a match for the product creator, product suffix, data layer, and data-product concept.
 If the concrete data-product type of the output matches the input, then the ports are connected.
-If the concrete types do not match, then a translator node can be inserted to convert the output concrete type to the required input concrete type.
+If the concrete types do not match, then a translator node can be inserted to translate the output concrete type to the required input concrete type.
 
 Next, any input ports that remain unsatisfied after this initial connection step are resolved by connecting them to provider nodes.
 A similar matching process is performed to connect the remaining input ports to the output port of each configured provider node.

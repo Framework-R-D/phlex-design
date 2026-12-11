@@ -63,6 +63,20 @@ Glossary
 
         A particular physical data product may be represented by multiple concrete data products, possibly of different concrete data-product types.
 
+    Product selector
+        A registration artifact carrying criteria for matching product specifications.
+        An omitted specification of a criterion matches any values for that criterion.
+
+    Product specification
+        The complete identifying description of a data-product family, including a present, non-empty data-layer name.
+
+    Product creator
+        The :term:`node name` recorded as the origin of a data product: the creating computational node's :term:`node name`, or the :term:`node name` supplied as creator when a provider introduces a new product.
+        A provider that reconstitutes an existing product preserves its recorded creator and is never its creator.
+
+    Input resolution
+        Determining which available products satisfy each of a node's input :term:`product selectors <Product selector>` and whether they can be used without ambiguity.
+
     Data cell
         A grouping of data products that is identifiable by the framework [#data-set]_.
 
@@ -75,6 +89,20 @@ Glossary
 
     Framework ecosystem
         The ensemble of software delivered with the application framework.
+
+    Identifier
+        A non-empty string beginning with an ASCII letter and containing only ASCII letters, digits, and underscores thereafter.
+
+    Node name
+        The registered name of a node in a workflow graph, consisting of an :term:`algorithm name` optionally qualified by a :term:`plugin label`.
+        It names the configured graph entity, not the function that implements it.
+
+    Algorithm name
+        The :term:`identifier` provided as the first argument of a registration statement [#algorithm-name]_.
+
+    Plugin label
+        The optional first component of a :term:`node name`.
+        For a node registered by a configured component, it is the label the configuration gives that component under ``modules`` or ``sources``.
 
     Index set
         A mathematical set that provides the indexes of an indexed family.
@@ -117,7 +145,7 @@ Glossary
         - Databases
 
     Translator
-        A component that converts an object of one concrete data-product type to an object of another concrete data-product type that models the same data-product concept.
+        A component that translates an object of one concrete data-product type to an object of another concrete data-product type that models the same data-product concept.
 
         Translators are added to the graph as necessary.
 
@@ -151,3 +179,4 @@ Glossary
 .. rubric:: Footnotes
 
 .. [#data-set] In earlier documentation, the term *data product set* was used for this concept.
+.. [#algorithm-name] In earlier documentation, *algorithm name* referred to the entire :term:`node name` rather than only its unqualified :term:`identifier` component.

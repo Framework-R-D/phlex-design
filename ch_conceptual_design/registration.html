@@ -6,22 +6,22 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>3.4. Framework Registration &#8212; Phlex 0.4.alpha (8f9b25c) documentation</title>
+    <title>3.4. Framework Registration &#8212; Phlex 0.4.alpha (2742bd7) documentation</title>
     <link rel="stylesheet" type="text/css" href="../static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../static/phlexframework.css?v=47741a9d" />
     <link rel="stylesheet" type="text/css" href="../static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
     <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
-    <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
     <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/need_links.css?v=2150a916" />
     <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
+    <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
     <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
+    <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
     <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/modern.css?v=803738c0" />
     
     <script src="../static/jquery.js?v=5d32c60e"></script>
     <script src="../static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../static/documentation_options.js?v=06d7bf35"></script>
+    <script src="../static/documentation_options.js?v=52d57d29"></script>
     <script src="../static/doctools.js?v=9bcbadda"></script>
     <script src="../static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
@@ -53,7 +53,7 @@
         <li class="right" >
           <a href="algorithms.html" title="3.3. Operators and Algorithms"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">Phlex 0.4.alpha (8f9b25c) documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">Phlex 0.4.alpha (2742bd7) documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../conceptual_design.html" accesskey="U"><span class="section-number">3. </span>Conceptual Design</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4. </span>Framework Registration</a></li> 
       </ul>
@@ -104,7 +104,7 @@ A registration statement is a programming statement intended to model the equati
 \[\ifamily{b}{\text{output}} = \text{HOF}(f_1,\ f_2,\ \dots)\ \ifamily{a}{\text{input}}\]</div>
 <p>Specifically, in the registration statement above, we have the following:</p>
 <blockquote>
-<div><dl class="simple">
+<div><dl>
 <dt><code class="code highlight c++ docutils literal highlight-c++"><span class="n">transform</span><span class="p">(...)</span></code></dt><dd><p>Fully specifying the mathematical expression <span class="math notranslate nohighlight">\(\text{HOF}(f_1,\ f_2,\ \dots)\)</span> requires several items:</p>
 <ol class="arabic simple">
 <li><p>The HOF to be used,</p></li>
@@ -116,11 +116,12 @@ Note that this does not address <a class="reference internal" href="../appendice
 We propose to get rid of <a class="reference internal" href="../appendices/requirements.html#DUNE 152" title="DUNE 152"><em class="xref need">[DUNE 152]</em></a>.</p></li>
 </ol>
 </dd>
-<dt><code class="code highlight c++ docutils literal highlight-c++"><span class="n">input_family</span><span class="p">(...)</span></code></dt><dd><ol class="arabic simple" start="5">
-<li><p>The specification of the input family <span class="math notranslate nohighlight">\(\ifamily{a}{\text{input}}\)</span> requires (a) the specification of the creator of each data product that serve as input family elements <a class="reference internal" href="../appendices/requirements.html#DUNE 65" title="DUNE 65"><em class="xref need">[DUNE 65]</em></a>, and (b) the label of the data layer in which each input data product is found.
-In the registration code above, this is achieved by the construction of a <code class="code highlight c++ docutils literal highlight-c++"><span class="n">product_selector</span></code> with the appropriate arguments.
-The example shows finding products created by a node named “calibrate_wires”, with an empty product suffix, and in the layer labeled “spill”.
-Because the product suffix is empty, the <code class="code highlight c++ docutils literal highlight-c++"><span class="p">.</span><span class="n">suffix</span></code> field could have been omitted altogether.</p></li>
+<dt><code class="code highlight c++ docutils literal highlight-c++"><span class="n">input_family</span><span class="p">(...)</span></code></dt><dd><ol class="arabic" start="5">
+<li><p>The specification of the input family <span class="math notranslate nohighlight">\(\ifamily{a}{\text{input}}\)</span> can identify the creator of each data product <a class="reference internal" href="../appendices/requirements.html#DUNE 65" title="DUNE 65"><em class="xref need">[DUNE 65]</em></a> and the label of its data layer.</p>
+<p>In the registration code above, this is achieved by the construction of a <code class="code highlight c++ docutils literal highlight-c++"><span class="n">product_selector</span></code> with the appropriate arguments.
+The example selects products from “calibrate_wires” in the “spill” layer whose suffix is explicitly empty.
+Omitting <code class="code highlight c++ docutils literal highlight-c++"><span class="p">.</span><span class="n">suffix</span></code> instead accepts any suffix. A named criterion such as <code class="code highlight c++ docutils literal highlight-c++"><span class="p">.</span><span class="n">suffix</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;GoodHits&quot;</span></code> matches only that name.</p>
+</li>
 </ol>
 </dd>
 <dt><code class="code highlight c++ docutils literal highlight-c++"><span class="n">output_product_suffixes</span><span class="p">(...)</span></code></dt><dd><ol class="arabic simple" start="6">
@@ -396,14 +397,14 @@ Simply specifying <code class="code highlight c++ docutils literal highlight-c++
         <li class="right" >
           <a href="algorithms.html" title="3.3. Operators and Algorithms"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">Phlex 0.4.alpha (8f9b25c) documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">Phlex 0.4.alpha (2742bd7) documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../conceptual_design.html" ><span class="section-number">3. </span>Conceptual Design</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.4. </span>Framework Registration</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2025, Fermi Forward Discovery Group, LLC.
-      Last updated on Sep 04, 2026.
+      Last updated on Dec 11, 2026.
       Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
     </div>
   </body>

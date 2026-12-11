@@ -6,22 +6,22 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>3.9. Translators &#8212; Phlex 0.4.alpha (8f9b25c) documentation</title>
+    <title>3.9. Translators &#8212; Phlex 0.4.alpha (2742bd7) documentation</title>
     <link rel="stylesheet" type="text/css" href="../static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../static/phlexframework.css?v=47741a9d" />
     <link rel="stylesheet" type="text/css" href="../static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
     <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
-    <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
     <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/need_links.css?v=2150a916" />
     <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
+    <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
     <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
+    <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
     <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/modern.css?v=803738c0" />
     
     <script src="../static/jquery.js?v=5d32c60e"></script>
     <script src="../static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../static/documentation_options.js?v=06d7bf35"></script>
+    <script src="../static/documentation_options.js?v=52d57d29"></script>
     <script src="../static/doctools.js?v=9bcbadda"></script>
     <script src="../static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
@@ -51,7 +51,7 @@
         <li class="right" >
           <a href="preservers.html" title="3.8. Data-Product Preservers"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">Phlex 0.4.alpha (8f9b25c) documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">Phlex 0.4.alpha (2742bd7) documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../conceptual_design.html" accesskey="U"><span class="section-number">3. </span>Conceptual Design</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.9. </span>Translators</a></li> 
       </ul>
@@ -64,10 +64,11 @@
             
   <section id="translators">
 <h1><span class="section-number">3.9. </span>Translators<a class="headerlink" href="#translators" title="Link to this heading">¶</a></h1>
-<p>Translator convert an object of one <a class="reference internal" href="../appendices/glossary.html#term-Concrete-data-product"><span class="xref std std-term">concrete data product</span></a> and outputs an object of a different concrete data type that models the same <a class="reference internal" href="../appendices/glossary.html#term-Data-product-concept"><span class="xref std std-term">data-product concept</span></a>.</p>
+<p>A translator function translates an object of one <a class="reference internal" href="../appendices/glossary.html#term-Concrete-data-product-type"><span class="xref std std-term">concrete data-product type</span></a> into an object of a different concrete type that models the same <a class="reference internal" href="../appendices/glossary.html#term-Data-product-concept"><span class="xref std std-term">data-product concept</span></a>.
+A translator node runs such a function in the computational graph.</p>
 <p>A single data-product concept may have multiple concrete representations (e.g. different language bindings, GPU- and CPU-friendly layouts).
-Conversely, a single concrete type may represent multiple data-product concepts (e.g., the concept of Protons On Target (POT) can be represened by a <code class="code highlight c++ docutils literal highlight-c++"><span class="kt">double</span></code> or a <code class="code highlight c++ docutils literal highlight-c++"><span class="kt">long</span></code>).</p>
-<p>Translators are automatically added to the graph as necessary.</p>
+Conversely, a single concrete type may model multiple data-product concepts. For example, a <code class="code highlight c++ docutils literal highlight-c++"><span class="kt">double</span></code> alone does not tell the framework whether a value represents protons on target or an energy measurement.</p>
+<p>Translator nodes are automatically inserted into the graph as necessary, based on the concepts and concrete types of the requested and available products.</p>
 </section>
 
 
@@ -123,14 +124,14 @@ Conversely, a single concrete type may represent multiple data-product concepts 
         <li class="right" >
           <a href="preservers.html" title="3.8. Data-Product Preservers"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">Phlex 0.4.alpha (8f9b25c) documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">Phlex 0.4.alpha (2742bd7) documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../conceptual_design.html" ><span class="section-number">3. </span>Conceptual Design</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.9. </span>Translators</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2025, Fermi Forward Discovery Group, LLC.
-      Last updated on Sep 04, 2026.
+      Last updated on Dec 11, 2026.
       Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
     </div>
   </body>

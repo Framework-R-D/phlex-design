@@ -23,4 +23,3 @@ FORM integration and IO-backed provider synthesis
 8. The data-product concept must be persisted in some form to a file through Phlex's IO backend interface, such as FORM.
 
 It is possible that the use of `std::type_info` may be problematic across process boundaries.
-

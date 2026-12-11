@@ -6,22 +6,22 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>4.2. Program Startup &#8212; Phlex 0.4.alpha (8f9b25c) documentation</title>
+    <title>4.2. Program Startup &#8212; Phlex 0.4.alpha (2742bd7) documentation</title>
     <link rel="stylesheet" type="text/css" href="../static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../static/phlexframework.css?v=47741a9d" />
     <link rel="stylesheet" type="text/css" href="../static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
     <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
-    <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
     <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/need_links.css?v=2150a916" />
     <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
+    <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
     <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
+    <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
     <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/modern.css?v=803738c0" />
     
     <script src="../static/jquery.js?v=5d32c60e"></script>
     <script src="../static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../static/documentation_options.js?v=06d7bf35"></script>
+    <script src="../static/documentation_options.js?v=52d57d29"></script>
     <script src="../static/doctools.js?v=9bcbadda"></script>
     <script src="../static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
@@ -51,7 +51,7 @@
         <li class="right" >
           <a href="framework_subsystems.html" title="4.1. Framework Subsystems"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">Phlex 0.4.alpha (8f9b25c) documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">Phlex 0.4.alpha (2742bd7) documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../supporting_design.html" accesskey="U"><span class="section-number">4. </span>Technical Design</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href=""><span class="section-number">4.2. </span>Program Startup</a></li> 
       </ul>
@@ -77,10 +77,10 @@ Provider nodes are the nodes that either read data products or create data produ
 Once the computational and provider nodes have been created, the graph assembly begins.</p>
 <p>First, computational nodes whose output data products satisfy the input requirements of other computational nodes are connected forming a graph.
 For each input port on each computational node, a search for a matching output port on another computational node is performed.
-Each input port has associated a creator name, a product suffix, a data layer, a concrete data-product type and a data-product concept.
-For a successful match, there must be a match for the creator name, product suffix, data layer and data-product concept.
+Each input port has an associated <a class="reference internal" href="../appendices/glossary.html#term-Product-creator"><span class="xref std std-term">product creator</span></a>, product suffix, data layer, concrete data-product type, and data-product concept.
+For a successful match, there must be a match for the product creator, product suffix, data layer, and data-product concept.
 If the concrete data-product type of the output matches the input, then the ports are connected.
-If the concrete types do not match, then a translator node can be inserted to convert the output concrete type to the required input concrete type.</p>
+If the concrete types do not match, then a translator node can be inserted to translate the output concrete type to the required input concrete type.</p>
 <p>Next, any input ports that remain unsatisfied after this initial connection step are resolved by connecting them to provider nodes.
 A similar matching process is performed to connect the remaining input ports to the output port of each configured provider node.</p>
 <p>For any input port that still remains unconnected, the framework determines whether a provider that reads from IO (possibly in combination with a data-product translator) can supply the required product.
@@ -168,14 +168,14 @@ The preserver node is connected to the computational node that produces the data
         <li class="right" >
           <a href="framework_subsystems.html" title="4.1. Framework Subsystems"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">Phlex 0.4.alpha (8f9b25c) documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">Phlex 0.4.alpha (2742bd7) documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../supporting_design.html" ><span class="section-number">4. </span>Technical Design</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href=""><span class="section-number">4.2. </span>Program Startup</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2025, Fermi Forward Discovery Group, LLC.
-      Last updated on Sep 04, 2026.
+      Last updated on Dec 11, 2026.
       Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
     </div>
   </body>
