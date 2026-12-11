@@ -2,6 +2,34 @@
 
 Design ideas for Phlex, which is intended to satisfy DUNE's data-processing framework requirements.
 
+## Documentation policy
+
+- **Design document (`doc/`)**:
+  The design document under `doc/` records only the agreed design of Phlex.
+  It does not track current implementation status, experimental flags, open pull requests, or differences between the design and the current codebase.
+- **Architectural decision records (`adr/`)**:
+  Design proposals that are not yet agreed upon belong exclusively in `adr/` with `Status: Proposed` until accepted.
+  Once a proposal is accepted, its agreed design is incorporated into `doc/` as appropriate, and the ADR is marked as `Accepted`.
+  An ADR that is made obsolete is not removed, but is marked with status `Obsolete`.
+- **Terminology**:
+  Keep [doc/appendices/glossary.rst](doc/appendices/glossary.rst) and [GLOSSARY.md](GLOSSARY.md) aligned.
+
+## Architectural decision records
+
+Phlex architectural decision records (ADRs) are stored in [adr/](adr/).
+For new records, follow the storage and numbering rules in
+[AGENTS.md](AGENTS.md#read-by-task).
+
+- [ADR 0001: Naming and Product Specification Invariants](adr/0001-naming-and-product-specification-invariants.md)
+- [ADR 0002: Concept Translation Registration and Product Identity](adr/0002-concept-translation-registration-and-identity.md)
+  (Proposed)
+- [ADR 0003: Borrowed Translation Lifetimes](adr/0003-borrowed-translation-lifetimes.md)
+  (Proposed)
+- [ADR 0004: Creator Matching and Independent Product Resolution](adr/0004-creator-matching-and-independent-product-resolution.md)
+  (Proposed)
+- [ADR 0005: Exact Concrete Product Type Identity](adr/0005-exact-concrete-product-type-identity.md)
+  (Proposed)
+
 ## Building the design document
 
 The design document is assembled using [Sphinx](https://www.sphinx-doc.org/en/master/index.html).

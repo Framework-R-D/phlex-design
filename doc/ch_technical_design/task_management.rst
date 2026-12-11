@@ -46,6 +46,8 @@ This step is iterative so that all graph-node candidates from :numref:`ch_techni
 Data-Marshaling
 ---------------
 
+.. _translator-node-execution:
+
 Translators
 -----------
 
@@ -56,11 +58,11 @@ There are no translators that precede a provider.
 There are no translators that follow a preserver.
 
 From the flow-graph point of view, translators are treated as first-class nodes, while being mostly irrelevant or invisible to the user.
-Translator nodes for a given data representation conversion should be singular by construction and should not be duplicated.
+Translator nodes for a given data representation translation should be singular by construction and should not be duplicated.
 Translators are not configured directly by the framework user; they must be discovered by the framework based on needs implied by the user configuration.
 The framework should be able to discover translators and select which ones belong in the graph without loading every discovered translator DLL.
 The translator metadata required for graph building should be generated at translator plugin build time.
-Users will be able to register their own translators; such translators will be available for discovery by the framework and can be used to create transator nodes as needed for graph building.
+Users will be able to register their own translators; such translators will be available for discovery by the framework and can be used to create translator nodes as needed for graph building.
 
 
 Drivers and Runtime Hierarchy Handling
@@ -77,4 +79,3 @@ Different policies for supporting hierarchies will be supported:
 
 The data-layer hierarchy will not be known until the input file is opened.
 Whenever the global hierarchy is established (e.g. by the first input file) or updated (e.g. by a subsequent input file), the framework validates it against what the computational graph requires.
-

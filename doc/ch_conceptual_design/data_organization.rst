@@ -119,9 +119,9 @@ The metadata are stored along with the data in the framework output file, and th
 The data products created by an algorithm are associated with metadata that identify the algorithm that created them.
 Such metadata include:
 
-- the *creator*, the name of the algorithm that created the data product
+- the :term:`product creator`, the :term:`node name` recorded as the origin of the data product
 - an identifier for the *data cells* with which the data product is associated (e.g. `Spill`, `Run`, `Calibration Interval`, or other experiment-defined layer)
-- the *stage name*, an identifier for the job in which the data product was created
+- the *stage name*, an identifier for the processing stage in which the data product was created
 - an individual *suffix* for the data product (which may be empty), to distinguish between multiple products of the same type created by the same algorithm.
 
 In addition to these metadata, a data product is also specified by its *type*.
