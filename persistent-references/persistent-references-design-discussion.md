@@ -22,6 +22,46 @@ The current proposal makes three working choices. They let us test a design; the
 - **The framework delivers the targets.** A consumer declares which products its associations may refer to. Phlex waits for them, resolves the references, and keeps the products alive while the algorithm runs. The algorithm can copy a result or forward a reference; it cannot count on a pointer to a hit remaining usable after it returns.
 - **The writer must check what it writes.** An association may go straight to output without any algorithm following it. The proposal therefore requires validation of every reference before writing, not just of references someone happened to follow. That is a requirement for the persistence work, not an existing guarantee. A hit being present now also does not tell us where a reader will find it later.
 
+### What an algorithm author would write
+
+This same-cell example uses the experimental C++ API. Assume `wire`, `hit`, `reconstruct_hit`, and `record_pair` are experiment code. The producer returns two products: the new hits and the wire–hit pairs.
+
+```cpp
+namespace px = phlex::experimental;
+using wire_hits_t = px::association<wire, hit>;
+
+auto find_hits(phlex::handle<std::vector<wire>> wires)
+  -> std::tuple<std::vector<hit>, wire_hits_t>
+{
+  std::vector<hit> hits;
+  wire_hits_t pairs;
+  for (std::size_t i = 0; i < wires->size(); ++i) {
+    hits.push_back(reconstruct_hit((*wires)[i]));
+    pairs.add(px::ref_to(wires, i), px::local<hit>(hits.size() - 1));
+  }
+  return {std::move(hits), std::move(pairs)};
+}
+
+void inspect_hits(px::resolved_association<wire, hit> const& pairs)
+{
+  for (auto const& pair : pairs) {
+    record_pair(*pair.left, *pair.right);
+  }
+}
+```
+
+`ref_to` names a wire in the input collection; `local` names the hit just appended to the output collection. Phlex fills in the new collection's identity when the producer returns. In this example, the producer registers its outputs as `hits` and `wire_hits`; the consumer declares the association and the two collections it points to:
+
+```cpp
+g.observe("inspect_hits", inspect_hits, phlex::concurrency::serial)
+  .input_family(phlex::resolve<wire_hits_t>(
+    {.creator = "find_hits", .layer = "event", .suffix = "wire_hits"},
+    {.creator = "input", .layer = "event", .suffix = "wires"},
+    {.creator = "find_hits", .layer = "event", .suffix = "hits"}));
+```
+
+The consumer uses ordinary `wire` and `hit` objects during its call; the pointers do not keep those objects alive afterward. This example shows creation and use in memory, not writing to disk. The [prototype graph test](https://github.com/Framework-R-D/phlex/blob/aa1d4651bf1988d952167e78dfa29d35f158f3a5/test/resolved_association_test.cpp#L175-L255) shows the full setup, including forwarding the association to another algorithm.
+
 ## What we have learned, and what remains to prove
 
 The first draft proposed finding targets through a global registry and generating storage descriptions up front. A registry could say *where* to look, but not *when* a collection was ready or how long it would survive. The revised proposal instead uses the dependencies the scheduler already knows about. It gives each reference an explicit identity within one logical job, so forwarding it from a different cell cannot change its meaning. Starting with separate association products also lets us test storage before deciding whether references embedded in user types need special tooling.
