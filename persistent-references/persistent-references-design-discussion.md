@@ -60,7 +60,11 @@ g.observe("inspect_hits", inspect_hits, phlex::concurrency::serial)
     {.creator = "find_hits", .layer = "event", .suffix = "hits"}));
 ```
 
-The consumer uses ordinary `wire` and `hit` objects during its call; the pointers do not keep those objects alive afterward. This example shows creation and use in memory, not writing to disk. The [prototype graph test](https://github.com/Framework-R-D/phlex/blob/aa1d4651bf1988d952167e78dfa29d35f158f3a5/test/resolved_association_test.cpp#L175-L255) shows the full setup, including forwarding the association to another algorithm.
+The consumer uses ordinary `wire` and `hit` objects during its call; the pointers do not keep those objects alive afterward.
+
+![Sequence diagram of a producer returning hits and wire–hit associations, Phlex binding and resolving them, and a consumer receiving the resolved hit and wire references](diagrams/discussion-wire-hit-lifecycle.svg)
+
+*Figure 1 — The demonstrated in-memory path is shown with solid arrows: the producer returns references, Phlex binds and resolves them, and the consumer receives the products during its call. The dashed path—writing the selection to FORM and reading it in a fresh process—is proposed, not implemented. The [source is available](https://github.com/Framework-R-D/phlex-design/blob/persistent-refs-proposal/persistent-references/diagrams/discussion-wire-hit-lifecycle.puml).* The [prototype graph test](https://github.com/Framework-R-D/phlex/blob/aa1d4651bf1988d952167e78dfa29d35f158f3a5/test/resolved_association_test.cpp#L175-L255) shows the full in-memory setup, including forwarding the association to another algorithm.
 
 ## What we have learned, and what remains to prove
 
@@ -74,9 +78,21 @@ The first draft proposed finding targets through a global registry and generatin
 
 ## Decisions to take from the meeting
 
-1. **Choose one producer and one consumer.** Which relationship must they exchange? For a track and its hits, the answer changes if the hits come from several collections, even within one APA, or from several APAs. Does the consumer need every pair, or only some?
-2. **Choose what a written association promises.** Suppose we select the track and its associations for output but leave out the hit collection. Must the write fail, or may a reader rely on a named input dataset? Separately, must a user be able to inspect the saved fields in bare ROOT, or actually follow the track to its hits there? Reading through FORM, inspecting fields, and navigating in bare ROOT are three different tests.
-3. **Choose the release test.** Name a reconstruction sample, the result that should agree before and after writing, and a realistic number of associations on which to measure time and memory. Identify which file formats and older files the first release must read.
+1. **Choose one producer and one consumer.**
+
+   ![Side-by-side diagrams of an APA-local consumer and a spill-level consumer collecting hits from APA 0 and APA 1](diagrams/discussion-consumer-scope.svg)
+
+   *Figure 2 — The left panel is the case exercised by the prototype: an APA-local consumer can use its own hits and the spill’s wires. The right panel is the harder scope: a spill-level consumer needs both APA hit collections to remain available until it runs. The [PlantUML source](https://github.com/Framework-R-D/phlex-design/blob/persistent-refs-proposal/persistent-references/diagrams/discussion-consumer-scope.puml) is editable with the proposal branch.*
+
+   Which scope does the first workflow need? Does it use several collections even within one APA, and does it need every pair?
+2. **Choose what a written association promises.**
+
+   ![Diagram showing an output selection containing a track and association while the referenced hit collection is available now but omitted from the file, with two candidate write policies](diagrams/discussion-file-guarantee.svg)
+
+   *Figure 3 — The writer can check the track-to-hit reference before writing, but an omitted hit collection raises a separate output contract: either reject an incomplete file, or allow it only when a named input dataset supplies the hits to a later reader. The [PlantUML source](https://github.com/Framework-R-D/phlex-design/blob/persistent-refs-proposal/persistent-references/diagrams/discussion-file-guarantee.puml) is editable with the proposal branch.*
+
+   In the diagram, the track and its association are selected for output, but the hits are not. Must the write fail because the file would not be self-contained, or may it proceed if a later reader can locate the hits in a named input dataset? Neither policy is implemented. Separately, does DUNE need a FORM round-trip, inspection of fields in bare ROOT, or navigation from a track to its hits in bare ROOT? Each requires its own test.
+3. **Choose the release test.** Name a reconstruction sample, the file formats and older files to read, and a realistic number of associations for timing and memory measurements. For example, if the consumer sums hit charge: *a fresh process reading the sample must recover the same hit identities for the selected track and reproduce its summed charge within an agreed tolerance*. Checking only the number of hits would miss a reference to the wrong hit.
 
 ## Optional reading
 
