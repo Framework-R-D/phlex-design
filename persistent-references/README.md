@@ -21,7 +21,7 @@ The work started by asking what a reference *is* in Phlex and concluded that it 
 | 6 | [persistent-references-comparison-2026-10-30.md](persistent-references-comparison-2026-10-30.md) | independent compare/contrast of the 09-17 and 09-30 Option C designs | deciding whether anything from the earlier pass should be revived |
 | — | `*-prompt.md`, `*-session.md` | the briefs given to each exploration and (for 09-17_01) the full transcript | provenance only |
 
-Diagrams for the current design are under [diagrams/](diagrams/) (`option-c-{model,lifecycle,registration,staging}.puml` with rendered SVG).
+Diagrams for the current design and discussion pre-read are under [diagrams/](diagrams/), with PlantUML sources (`*.puml`) and rendered SVGs. Run `gmake` from this directory to refresh the diagrams. The top-level `GNUmakefile` forwards to `diagrams/GNUmakefile`, which generates each `.svg` directly from the corresponding `.puml` with `plantuml -tsvg`. An SVG is regenerated when missing or when its corresponding `.puml` is newer. Run `gmake clean` from this directory to remove generated `.svg`, `.pdf`, and `.eps` files without removing the `.puml` sources.
 
 ## 3. Chronology
 
@@ -44,7 +44,7 @@ Its recommendation (Phlex-native description + generator, "Option A" *of that do
 - **B** split `product_ref<T>` / `element_ref<T>`, same resolution model;
 - **C** framework resolves declared reference inputs before dispatch; algorithms see handles.
 
-Explicitly left the choice to the team (OD-1) and recorded two Option C weaknesses: no way to *output* references, and no model for *forwarding* them. Both are resolved in the current design (D2, D3).
+Explicitly left the choice to the team (OD-1) and recorded two Option C weaknesses: no way to *output* references, and no model for *forwarding* them. Both are resolved in the current design (D3, D4).
 
 ### 2026-09-17 — first Option C exploration
 
