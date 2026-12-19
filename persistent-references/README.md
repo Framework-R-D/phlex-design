@@ -11,6 +11,7 @@ The work started by asking what a reference *is* in Phlex and concluded that it 
 | Order | Document | Role | Read when |
 | --- | --- | --- | --- |
 | Pre-read | [Team discussion pre-read](persistent-references-design-discussion.md) | what the prototype demonstrates, what is unproven, and the three decisions the team needs to make | preparing for the team discussion; its outcomes are in the [December 14 entry](#2026-12-14--team-discussion-step-zero-and-the-written-association-contract) |
+| Follow-up | [What the wire–hit round-trip proved](persistent-references-design-follow-up.md) | meeting outcomes, published prototype evidence and remaining team decisions | preparing for the next design session; current results for the historical plans and ledger below |
 | 1 | this file | map, decision ledger, status | always |
 | 1a | [runtime-contract-2026-11-30.md](runtime-contract-2026-11-30.md) | accepted bounded gate 1 working contract, five-association consumer, two-target boundary case, recorded decisions and runtime acceptance cases | continuing the runtime-contract work; not normative team adoption |
 | 1b | [gate-2-runtime-evidence-2026-11-30.md](gate-2-runtime-evidence-2026-11-30.md) | completed bounded Gate 2 experiment on the preserved November 30 main base, RT-1 through RT-8 evidence and integration obligations | Gate 2 completion or preparation for separately authorized Gate 3 work |
