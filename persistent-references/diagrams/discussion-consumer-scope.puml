@@ -1,0 +1,30 @@
+@startuml discussion-consumer-scope
+title Where must the hits be available?
+skinparam shadowing false
+
+rectangle "Demonstrated: consume in one APA" as bounded {
+  rectangle "Spill 7" as spillA {
+    rectangle "Spill wires" as wires
+    rectangle "APA 0" as apaA {
+      rectangle "Local hits" as localHits
+      rectangle "Wire–hit consumer" as wireConsumer
+    }
+    rectangle "APA 1\nNot needed for this call" as otherApa
+  }
+  wires -down-> wireConsumer : ancestor input
+  localHits -down-> wireConsumer : local input
+}
+
+rectangle "Not demonstrated: consume across APAs" as gather {
+  rectangle "Spill 7" as spillB {
+    rectangle "Track–hit consumer for the spill" as trackConsumer
+    rectangle "APA 0\nHit collection A" as hitsA
+    rectangle "APA 1\nHit collection B" as hitsB
+  }
+  hitsA .up.> trackConsumer : A[0]
+  hitsB .up.> trackConsumer : B[0]
+}
+
+bounded -[hidden]right- gather
+caption Arrows show the target inputs for one consumer call; the association itself is omitted.
+@enduml

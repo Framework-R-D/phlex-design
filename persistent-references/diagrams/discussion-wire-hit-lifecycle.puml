@@ -1,0 +1,21 @@
+@startuml discussion-wire-hit-lifecycle
+title Who turns a wire–hit pair into usable objects?
+hide footbox
+skinparam shadowing false
+
+participant "Producer\nfind_hits" as producer
+participant Phlex as framework
+participant "Consumer\ninspect_hits" as consumer
+
+== In memory · demonstrated ==
+framework -> producer : Supply the input wires
+producer -> framework : Return hits and pairs:\n(input wire i, local output hit j)
+framework -> framework : Bind j to the new hit collection
+framework -> framework : When pairs, wires and hits are ready,\nresolve both ends of each pair
+framework -> consumer : Lend the wires and hits for this call
+
+== Alternative path via a file · proposed, not demonstrated ==
+framework --> framework : Before writing: validate every selected endpoint
+framework --> framework : Write via FORM; in a fresh process,\nread the pairs and obtain their targets
+framework --> consumer : Resolve and deliver the same wire–hit pairs
+@enduml
