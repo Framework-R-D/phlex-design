@@ -6,22 +6,22 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>1. Glossary &#8212; Phlex 0.4.alpha (2742bd7) documentation</title>
+    <title>1. Glossary &#8212; Phlex 0.4.alpha (69e8651) documentation</title>
     <link rel="stylesheet" type="text/css" href="../static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../static/phlexframework.css?v=47741a9d" />
     <link rel="stylesheet" type="text/css" href="../static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
     <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
     <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
-    <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
-    <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
     <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
+    <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
+    <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
+    <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
     <link rel="stylesheet" type="text/css" href="../static/sphinx-needs/modern.css?v=803738c0" />
     
     <script src="../static/jquery.js?v=5d32c60e"></script>
     <script src="../static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../static/documentation_options.js?v=52d57d29"></script>
+    <script src="../static/documentation_options.js?v=7e32a534"></script>
     <script src="../static/doctools.js?v=9bcbadda"></script>
     <script src="../static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
@@ -53,7 +53,7 @@
         <li class="right" >
           <a href="../ch_technical_design/logging.html" title="4.19. Logging"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">Phlex 0.4.alpha (2742bd7) documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">Phlex 0.4.alpha (69e8651) documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href=""><span class="section-number">1. </span>Glossary</a></li> 
       </ul>
     </div>  
@@ -69,7 +69,8 @@
 <dt id="term-Algorithm">Algorithm<a class="headerlink" href="#term-Algorithm" title="Link to this term">¶</a></dt><dd><p>A user-defined function registered for execution by the framework.</p>
 <p>Algorithms often serve as operators in a higher-order function.</p>
 </dd>
-<dt id="term-Algorithm-name">Algorithm name<a class="headerlink" href="#term-Algorithm-name" title="Link to this term">¶</a></dt><dd><p>The <a class="reference internal" href="#term-Identifier"><span class="xref std std-term">identifier</span></a> provided as the first argument of a registration statement <a class="footnote-reference brackets" href="#algorithm-name" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>.</p>
+<dt id="term-Algorithm-name">Algorithm name<a class="headerlink" href="#term-Algorithm-name" title="Link to this term">¶</a></dt><dd><p>The required unqualified <a class="reference internal" href="#term-Identifier"><span class="xref std std-term">identifier</span></a> component of a <a class="reference internal" href="#term-Node-name"><span class="xref std std-term">node name</span></a>, supplied when registering a named workflow node.
+Providers do not have node names or algorithm names.</p>
 </dd>
 <dt id="term-APA">APA<a class="headerlink" href="#term-APA" title="Link to this term">¶</a></dt><dd><p><strong>A</strong>node <strong>P</strong>lane <strong>A</strong>ssembly, a physical far-detector unit comprising thousands of wires as a planar slice.</p>
 </dd>
@@ -130,14 +131,14 @@ In a single <em>art</em> module, the sequence of event data products looked up b
 </dd>
 <dt id="term-Module">Module<a class="headerlink" href="#term-Module" title="Link to this term">¶</a></dt><dd><p>A compiled library that is dynamically loadable by the framework.</p>
 </dd>
-<dt id="term-Node-name">Node name<a class="headerlink" href="#term-Node-name" title="Link to this term">¶</a></dt><dd><p>The registered name of a node in a workflow graph, consisting of an <a class="reference internal" href="#term-Algorithm-name"><span class="xref std std-term">algorithm name</span></a> optionally qualified by a <a class="reference internal" href="#term-Plugin-label"><span class="xref std std-term">plugin label</span></a>.
-It names the configured graph entity, not the function that implements it.</p>
+<dt id="term-Node-name">Node name<a class="headerlink" href="#term-Node-name" title="Link to this term">¶</a></dt><dd><p>A composite name consisting of an <a class="reference internal" href="#term-Algorithm-name"><span class="xref std std-term">algorithm name</span></a> optionally qualified by a <a class="reference internal" href="#term-Plugin-label"><span class="xref std std-term">plugin label</span></a> that identifies a named node in a workflow graph or a <a class="reference internal" href="#term-Product-creator"><span class="xref std std-term">product creator</span></a>.
+It names the configured graph entity (not the function that implements it); providers do not have node names.</p>
 </dd>
 <dt id="term-Physical-data-product">Physical data product<a class="headerlink" href="#term-Physical-data-product" title="Link to this term">¶</a></dt><dd><p>A real-world entity like a raw detector readout, some calibration information, or a derived physics quantity, such as a collection of hits.</p>
 <p>A particular physical data product may be represented by multiple concrete data products, possibly of different concrete data-product types.</p>
 </dd>
-<dt id="term-Plugin-label">Plugin label<a class="headerlink" href="#term-Plugin-label" title="Link to this term">¶</a></dt><dd><p>The optional first component of a <a class="reference internal" href="#term-Node-name"><span class="xref std std-term">node name</span></a>.
-For a node registered by a configured component, it is the label the configuration gives that component under <code class="docutils literal notranslate"><span class="pre">modules</span></code> or <code class="docutils literal notranslate"><span class="pre">sources</span></code>.</p>
+<dt id="term-Plugin-label">Plugin label<a class="headerlink" href="#term-Plugin-label" title="Link to this term">¶</a></dt><dd><p>The optional first <a class="reference internal" href="#term-Identifier"><span class="xref std std-term">identifier</span></a> component of a <a class="reference internal" href="#term-Node-name"><span class="xref std std-term">node name</span></a>.
+For a named node registered by a configured component, it is the label the configuration gives that component under <code class="docutils literal notranslate"><span class="pre">modules</span></code>; labels under <code class="docutils literal notranslate"><span class="pre">sources</span></code> identify source or provider plugins rather than qualifying graph node names.</p>
 </dd>
 <dt id="term-Product-creator">Product creator<a class="headerlink" href="#term-Product-creator" title="Link to this term">¶</a></dt><dd><p>The <a class="reference internal" href="#term-Node-name"><span class="xref std std-term">node name</span></a> recorded as the origin of a data product: the creating computational node’s <a class="reference internal" href="#term-Node-name"><span class="xref std std-term">node name</span></a>, or the <a class="reference internal" href="#term-Node-name"><span class="xref std std-term">node name</span></a> supplied as creator when a provider introduces a new product.
 A provider that reconstitutes an existing product preserves its recorded creator and is never its creator.</p>
@@ -173,10 +174,6 @@ An omitted specification of a criterion matches any values for that criterion.</
 <aside class="footnote brackets" id="data-set" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
 <p>In earlier documentation, the term <em>data product set</em> was used for this concept.</p>
-</aside>
-<aside class="footnote brackets" id="algorithm-name" role="doc-footnote">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">2</a><span class="fn-bracket">]</span></span>
-<p>In earlier documentation, <em>algorithm name</em> referred to the entire <a class="reference internal" href="#term-Node-name"><span class="xref std std-term">node name</span></a> rather than only its unqualified <a class="reference internal" href="#term-Identifier"><span class="xref std std-term">identifier</span></a> component.</p>
 </aside>
 </aside>
 </section>
@@ -234,13 +231,13 @@ An omitted specification of a criterion matches any values for that criterion.</
         <li class="right" >
           <a href="../ch_technical_design/logging.html" title="4.19. Logging"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">Phlex 0.4.alpha (2742bd7) documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">Phlex 0.4.alpha (69e8651) documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href=""><span class="section-number">1. </span>Glossary</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2025, Fermi Forward Discovery Group, LLC.
-      Last updated on Dec 11, 2026.
+      Last updated on Dec 22, 2026.
       Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
     </div>
   </body>

@@ -11,7 +11,7 @@ The configuration document also specifies the configuration of a *driver*, which
 Loading each module creates one or more *computational* nodes.
 Computational nodes are the nodes that do physics reconstruction or simulation tasks, as opposed to the reading and writing of data.
 Loading each source creates one or more *provider* nodes to be assembled into the data-flow graph.
-Provider nodes are the nodes that either read data products or create data products from an input that is only a data cell index.
+Provider nodes are the nodes whose data-flow input is a data cell index (rather than upstream data products) and that read or create data products; explicit provider nodes may also receive declared :term:`resources <resource>`.
 Once the computational and provider nodes have been created, the graph assembly begins.
 
 First, computational nodes whose output data products satisfy the input requirements of other computational nodes are connected forming a graph.
