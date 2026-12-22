@@ -33,8 +33,8 @@ this proposal.
     node's **node name**.
   - For a brand-new product introduced by a provider (not reconstituted from a
     prior Phlex stage), the provider supplies the product creator (for example,
-    through `.output_product(creator, ...)` or `provider_bundle::spec`), which
-    need not match the provider's own graph node name.
+    through `.output_product(creator, ...)` or `provider_bundle::spec`);
+    providers themselves do not have graph node names ([Phlex #1183][pr-1183]).
   - A provider that reconstitutes a persisted product from a file is *never* its
     creator; it preserves the product's recorded creator.
   An unqualified node name (`algorithm_name`) has no plugin label; it does not
@@ -50,8 +50,9 @@ this proposal.
 - Preserve the `product_store` creator invariant across provider execution. All
   products in a single `product_store` share the same `(product creator, stage,
   data_cell_index)`, and `product_store::source()` (a legacy C++ accessor name
-  for the product creator) must report that original product creator—never a
-  provider's separate execution node name or a generated collision fallback.
+  for the product creator) must report that original product creator (providers
+  do not have execution node names or generated collision-fallback names after
+  [Phlex #1183][pr-1183]).
   Multiple `product_store` messages in a job may share the same `(product
   creator, stage, data_cell_index)` when distinct products of one original
   creator are reconstituted independently by separate providers; those products
@@ -138,4 +139,5 @@ type rules of ADR 0001 in this issue's scope.
 [issue-1143]: https://github.com/Framework-R-D/phlex/issues/1143
 [issue-1144]: https://github.com/Framework-R-D/phlex/issues/1144
 [issue-1145]: https://github.com/Framework-R-D/phlex/issues/1145
+[pr-1183]: https://github.com/Framework-R-D/phlex/pull/1183
 [discussion-506]: https://github.com/orgs/Framework-R-D/discussions/506#discussioncomment-16522667

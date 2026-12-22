@@ -31,10 +31,10 @@ Various framework aspects are demonstrated by that figure:
 
    *data-product providers*
       Data-product providers are framework components that provide data products to downstream user algorithms (see :numref:`ch_conceptual_design/providers:Data-Product Providers`).
-      They take as input data cell indices.
+      Their data-flow input is a data cell index, and they may also access resources.
       In the example there are two providers, each of which reads data products from an external source.
       One provider reads a :product:`SimDepos` data product from each `Spill` in the HDF5 input files, and the other reads a single :product:`Geometry` corresponding to the `Job` from a GDML file.
-      From a functional programming perspective these providers are impure functions that map a data cell index to one of the data products within the indicated data cell.
+      In this example, from a functional programming perspective, these providers are impure functions that map a data cell index to one of the data products within the indicated data cell.
 
    *HOFs and user-provided algorithms*
       Arguably the most important aspect of the framework is how user-provided algorithms are bound to HOFs and registered with the framework (see :numref:`ch_conceptual_design/algorithms:Operators and Algorithms`, :numref:`ch_conceptual_design/registration:Framework Registration` and :numref:`ch_conceptual_design/supported_hofs:Supported Higher-Order Functions`).

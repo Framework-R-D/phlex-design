@@ -4,7 +4,8 @@ Date: 2026-11-16
 
 Status: Accepted; aggregate-class migration and single-point name validation
 merged in Phlex PR #1068; updated 2026-12-07 for the `algorithm_name` →
-`node_name` rename and `product_store` creator invariant
+`node_name` rename and `product_store` creator invariant, and 2026-12-22 for
+name-free providers (Phlex PR #1183)
 
 ## Context
 
@@ -144,11 +145,12 @@ The accepted target contract is:
   named component obeying identifier syntax. Empty text, `:algorithm_name`,
   `plugin_label:`, and multiple colons are invalid. Formatting emits the same
   grammar.
-- For a node registered by a configured component, the plugin label is the
-  label that the configuration gives that component under `modules` or
-  `sources`. A declared product creator's plugin label is validated as an
-  identifier; this validation alone does not establish that the name is the
-  product's actual creator.
+- For a named node registered by a configured component, the plugin label is
+  the label that the configuration gives that component under `modules`
+  (labels under `sources` identify source or provider plugins rather than
+  qualifying graph node names). A declared product creator's plugin label is
+  validated as an identifier; this validation alone does not establish that the
+  name is the product's actual creator.
 - Existing implicit text conversions remain. `match()` retains exact equality
   of the whole node name; an unqualified `algorithm_name` does not match every
   plugin-qualified node name.
@@ -376,16 +378,18 @@ provide supporting evidence, not prerequisites to understand this decision.
   aligning the C++ accessor name with the domain vocabulary
   ([Phlex #1143](https://github.com/Framework-R-D/phlex/issues/1143)) are
   deferred to follow-up issues.
-- Current explicit-provider registration accepts the provider's graph node name
-  and the product's creator separately; implicit provider construction derives a
-  graph node name from the creator when available. These are implementation
-  facts, not permission to relabel a product for lookup or provenance.
+- Neither explicit nor implicit providers have registered graph node names
+  ([Phlex #1183](https://github.com/Framework-R-D/phlex/pull/1183)); explicit
+  provider registration supplies only the product's creator via
+  `output_product(...)`, and provider diagnostics identify declarations by
+  plugin label, optional source name, and source location rather than a node
+  name.
   [ADR 0004](0004-creator-matching-and-independent-product-resolution.md)
-  distinguishes creating a product from reconstituting one. The
-  mandatory-creator invariant does not resolve graph-name collisions.
-- Implicit provider construction must read or copy the creator before moving its
-  specification. Removing optionality does not make access to a moved-from
-  creator safe; the current brace-initialized delegation preserves that ordering.
+  distinguishes creating a product from reconstituting one.
+- Implicit provider construction moves `provider_bundle::spec` directly into
+  the provider node's stored specification and borrows its `creator()` when
+  packaging each `product_store`, rather than reading or copying the creator
+  out of a moved-from specification.
 - Output packaging keeps its existing empty-suffix default and inferred output
   types. The registration API must ensure the number of supplied suffixes agrees
   with the outputs; the packaging helper currently asserts the length agreement.
