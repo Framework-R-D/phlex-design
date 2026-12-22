@@ -12,17 +12,17 @@ This file will be updated periodically, both by the Phlex team and by AI agents,
 A non-empty string beginning with an ASCII letter and containing only ASCII letters, digits, and underscores thereafter.
 
 **Node name**:
-The registered name of a node in a workflow graph, consisting of an Algorithm name optionally qualified by a Plugin label.
-It names the configured graph entity, not the function that implements it.
+A composite name consisting of an Algorithm name optionally qualified by a Plugin label that identifies a named node in a workflow graph or a Product creator.
+It names the configured graph entity (not the function that implements it); providers do not have Node names.
 _Avoid_: creator name
 
 **Algorithm name**:
-The Identifier provided as the first argument of a registration statement.
-In earlier documentation, _algorithm name_ referred to the entire Node name rather than only this unqualified component.
+The required unqualified Identifier component of a Node name, supplied when registering a named workflow node.
+Providers do not have Node names or Algorithm names.
 
 **Plugin label**:
-The optional first component of a Node name.
-For a node registered by a configured component, it is the label the configuration gives that component under `modules` or `sources`.
+The optional first Identifier component of a Node name.
+For a named node registered by a configured component, it is the label the configuration gives that component under `modules`; labels under `sources` identify source or provider plugins rather than qualifying graph Node names.
 _Avoid_: module label, plugin name, plugin qualifier
 
 ### Execution

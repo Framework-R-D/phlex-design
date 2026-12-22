@@ -94,15 +94,16 @@ Glossary
         A non-empty string beginning with an ASCII letter and containing only ASCII letters, digits, and underscores thereafter.
 
     Node name
-        The registered name of a node in a workflow graph, consisting of an :term:`algorithm name` optionally qualified by a :term:`plugin label`.
-        It names the configured graph entity, not the function that implements it.
+        A composite name consisting of an :term:`algorithm name` optionally qualified by a :term:`plugin label` that identifies a named node in a workflow graph or a :term:`product creator`.
+        It names the configured graph entity (not the function that implements it); providers do not have node names.
 
     Algorithm name
-        The :term:`identifier` provided as the first argument of a registration statement [#algorithm-name]_.
+        The required unqualified :term:`identifier` component of a :term:`node name`, supplied when registering a named workflow node.
+        Providers do not have node names or algorithm names.
 
     Plugin label
-        The optional first component of a :term:`node name`.
-        For a node registered by a configured component, it is the label the configuration gives that component under ``modules`` or ``sources``.
+        The optional first :term:`identifier` component of a :term:`node name`.
+        For a named node registered by a configured component, it is the label the configuration gives that component under ``modules``; labels under ``sources`` identify source or provider plugins rather than qualifying graph node names.
 
     Index set
         A mathematical set that provides the indexes of an indexed family.
@@ -179,4 +180,3 @@ Glossary
 .. rubric:: Footnotes
 
 .. [#data-set] In earlier documentation, the term *data product set* was used for this concept.
-.. [#algorithm-name] In earlier documentation, *algorithm name* referred to the entire :term:`node name` rather than only its unqualified :term:`identifier` component.

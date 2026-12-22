@@ -39,7 +39,7 @@ This can be achieved by in terms of the C++ *registration stanza*:
 The registration stanza is included in a C++ file that is compiled into a :term:`module`, a compiled library that is dynamically loadable by Phlex.
 
 A Python operator can be registered with its own companion C++ module or through the Python import helpers that make use of a pre-built, configurable, Phlex module.
-For the sake of consistency and ease of understanding, the helpers have the same naming and follow the same conventions as the C++ registration.
+The Python helpers use the same registration concepts and domain terminology as the C++ registration, expressed through idiomatic Python keyword arguments and native sequence and mapping types rather than C++ method chaining.
 
 The stanza is introduced by an *opener*—e.g. :cpp:`PHLEX_REGISTER_ALGORITHMS()`—followed by a *registration block*, a block of code between two curly braces that contains one or more *registration statements*.
 A registration statement is a programming statement intended to model the equation described in :numref:`ch_conceptual_design/supported_hofs:Supported Higher-Order Functions` [#statement_ordering]_:
