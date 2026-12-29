@@ -1,0 +1,20 @@
+@startuml discussion-file-guarantee
+title The hit exists now. Where will the reader find it?
+skinparam shadowing false
+
+rectangle "Selected for the output file" as selection {
+  rectangle "Track T" as track
+  rectangle "Association: T refers to H" as pair
+  track -[hidden]right- pair
+}
+rectangle "Hit collection containing H\nAvailable now, omitted from output" as hits
+pair -right-> hits : names H
+
+rectangle "What should the writer promise?" as policy
+rectangle "Candidate A · Self-contained file\nReject the write: H would be missing." as reject
+rectangle "Candidate B · External target allowed\nAccept only if the reader can locate H\nin an identified input dataset." as external
+selection -down- policy
+policy -down-> reject
+policy -down-> external
+caption These are alternative contracts for the same output selection, not implemented modes.
+@enduml
